@@ -1,0 +1,320 @@
+﻿<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vitala Lab’s demonstration patient portal for appointments, reports, health analytics, and support.">
+  <title>Dashboard Overview | Vitala Lab Patient Portal</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+  <script src="../assests/js/vendor/chart.umd.min.js" defer></script>
+  <script src="../assests/js/dashboard.js" defer></script>
+</head>
+<body class="patient-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="patient-shell" data-patient>
+    <button class="patient-scrim" type="button" aria-label="Close navigation" tabindex="-1" data-patient-action="sidebar" hidden></button>
+    <aside class="patient-sidebar" id="patient-sidebar" aria-label="Patient portal sidebar">
+      <div class="patient-brand-row">
+        <a class="patient-brand" href="../index.html" aria-label="Vitala Lab website">
+          <img src="../assests/images/vitala-mark.png" width="42" height="42" alt="">
+          <span class="patient-nav-copy"><strong>Vitala<span>Lab</span></strong><small>Patient Portal</small></span>
+        </a>
+        <button class="patient-icon-button patient-drawer-close" type="button" aria-label="Close navigation" data-patient-action="sidebar">
+          <span class="patient-icon" aria-hidden="true">&#xf00d;</span>
+        </button>
+      </div>
+      <nav class="patient-nav" aria-label="Patient dashboard">
+        <div class="patient-nav-group">
+          <p class="patient-nav-copy">Main menu</p>
+          <a href="#overview" data-patient-view="overview" aria-current="page" title="Dashboard Overview"><span class="patient-icon" aria-hidden="true">&#xf009;</span><span class="patient-nav-copy">Dashboard Overview</span></a>
+          <a href="#appointments" data-patient-view="appointments" title="My Appointments"><span class="patient-icon" aria-hidden="true">&#xf274;</span><span class="patient-nav-copy">My Appointments</span></a>
+          <a href="#tests" data-patient-view="tests" title="Book a Test"><span class="patient-icon" aria-hidden="true">&#xf0c3;</span><span class="patient-nav-copy">Book a Test</span></a>
+          <a href="#packages" data-patient-view="packages" title="Health Packages"><span class="patient-icon" aria-hidden="true">&#xf46d;</span><span class="patient-nav-copy">Health Packages</span></a>
+        </div>
+        <div class="patient-nav-group">
+          <p class="patient-nav-copy">My health</p>
+          <a href="#reports" data-patient-view="reports" title="My Reports"><span class="patient-icon" aria-hidden="true">&#xf15c;</span><span class="patient-nav-copy">My Reports</span></a>
+          <a href="#analytics" data-patient-view="analytics" title="Health Analytics"><span class="patient-icon" aria-hidden="true">&#xf201;</span><span class="patient-nav-copy">Health Analytics</span></a>
+          <a href="#collection" data-patient-view="collection" title="Home Collection"><span class="patient-icon" aria-hidden="true">&#xf015;</span><span class="patient-nav-copy">Home Collection</span></a>
+        </div>
+        <div class="patient-nav-group">
+          <p class="patient-nav-copy">Communication</p>
+          <a href="#chat" data-patient-view="chat" title="Messages &amp; Chats"><span class="patient-icon" aria-hidden="true">&#xf086;</span><span class="patient-nav-copy">Messages &amp; Chats</span><span class="patient-nav-count" data-patient-chat-count hidden></span></a>
+          <a href="#notifications" data-patient-view="notifications" title="Notifications"><span class="patient-icon" aria-hidden="true">&#xf0f3;</span><span class="patient-nav-copy">Notifications</span></a>
+        </div>
+        <div class="patient-nav-group">
+          <p class="patient-nav-copy">Account</p>
+          <a href="#payments" data-patient-view="payments" title="Payments &amp; Invoices"><span class="patient-icon" aria-hidden="true">&#xf555;</span><span class="patient-nav-copy">Payments &amp; Invoices</span></a>
+          <a href="#profile" data-patient-view="profile" title="My Profile"><span class="patient-icon" aria-hidden="true">&#xf007;</span><span class="patient-nav-copy">My Profile</span></a>
+          <a href="#settings" data-patient-view="settings" title="Settings"><span class="patient-icon" aria-hidden="true">&#xf013;</span><span class="patient-nav-copy">Settings</span></a>
+        </div>
+        <div class="patient-nav-group patient-nav-footer">
+          <a href="../index.html" title="Back to Website"><span class="patient-icon patient-directional" aria-hidden="true">&#xf060;</span><span class="patient-nav-copy">Back to Website</span></a>
+          <a href="login.html" title="Logout"><span class="patient-icon patient-directional" aria-hidden="true">&#xf2f5;</span><span class="patient-nav-copy">Logout</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="patient-workspace">
+      <header class="patient-topbar">
+        <div class="patient-top-title">
+          <button class="patient-icon-button" type="button" aria-label="Toggle navigation" aria-controls="patient-sidebar" aria-expanded="true" title="Toggle navigation" data-patient-sidebar-toggle data-patient-action="sidebar"><span class="patient-icon" aria-hidden="true">&#xf0c9;</span></button>
+          <div><span class="patient-breadcrumb">Patient Portal</span><h1 data-patient-title><span class="patient-title-full">Dashboard Overview</span><span class="patient-title-compact" aria-hidden="true">Overview</span></h1></div>
+        </div>
+        <div class="patient-top-tools">
+          <button class="patient-search-trigger" type="button" aria-haspopup="dialog" aria-label="Search the patient portal" title="Search" data-patient-action="search"><span class="patient-icon" aria-hidden="true">&#xf002;</span><span>Search patient portal</span></button>
+          <div class="patient-popover-anchor">
+            <button class="patient-icon-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="patient-notice-menu" title="Notifications" data-patient-popover="notices"><span class="patient-icon" aria-hidden="true">&#xf0f3;</span><span class="patient-indicator" data-patient-notice-count hidden></span></button>
+            <div class="patient-popover patient-notice-menu" id="patient-notice-menu" data-patient-popover-panel="notices" hidden>
+              <div class="patient-card-heading"><h2>Notifications</h2><button type="button" class="patient-link" data-patient-action="notice-all">Mark all as read</button></div>
+              <div data-patient-notice-preview></div>
+              <a class="patient-link" href="#notifications" data-patient-view="notifications">View all notifications</a>
+            </div>
+          </div>
+          <a class="patient-icon-button patient-desktop-tool" aria-label="Messages" title="Messages" href="#chat" data-patient-view="chat" data-patient-chat-shortcut><span class="patient-icon" aria-hidden="true">&#xf086;</span><span class="patient-indicator" data-patient-chat-count hidden></span></a>
+          <button class="patient-icon-button patient-desktop-tool" type="button" title="Dark mode" aria-label="Dark mode" data-theme-toggle><span class="patient-icon patient-moon" aria-hidden="true">&#xf186;</span><span class="patient-icon patient-sun" aria-hidden="true">&#xf185;</span></button>
+          <button class="patient-icon-button patient-desktop-tool patient-direction-toggle" type="button" title="Right-to-left layout" aria-label="Right-to-left layout" data-direction-toggle><bdi data-direction-label>LTR</bdi></button>
+          <div class="patient-popover-anchor patient-profile-control">
+            <button class="patient-account-trigger" type="button" aria-label="Patient account" aria-expanded="false" aria-controls="patient-profile-menu" data-patient-popover="profile">
+              <span class="patient-avatar" data-patient-initials>AM</span>
+              <span class="patient-account-name" data-patient-name>Alex Morgan</span>
+              <span class="patient-icon patient-desktop-tool" aria-hidden="true">&#xf107;</span>
+            </button>
+            <div class="patient-popover patient-account-menu" id="patient-profile-menu" data-patient-popover-panel="profile" hidden>
+              <strong data-patient-name>Alex Morgan</strong>
+              <a href="#profile" data-patient-view="profile">My Profile</a>
+              <a href="#settings" data-patient-view="settings">Account Settings</a>
+              <a href="#chat" data-patient-view="chat">Messages &amp; Chats</a>
+              <a href="../index.html">Back to Website</a>
+              <a href="login.html">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="patient-main" id="main-content" tabindex="-1">
+        <noscript><p class="patient-callout">Enable JavaScript to use the demonstration patient portal.</p></noscript>
+
+        <section class="patient-view" id="overview" aria-labelledby="patient-welcome" data-patient-module>
+          <div class="patient-hero">
+            <div class="patient-hero-copy">
+              <span class="patient-demo"><span class="patient-icon" aria-hidden="true">&#xf05a;</span> Demonstration portal</span>
+              <h2 id="patient-welcome" tabindex="-1" data-patient-greeting>Good Morning, Alex!</h2>
+              <p>Manage your appointments, explore your health information, and stay connected to your diagnostic journey.</p>
+              <div class="patient-actions">
+                <a class="patient-button patient-primary" href="#tests" data-patient-view="tests"><span class="patient-icon" aria-hidden="true">&#xf0c3;</span> Book a Test</a>
+                <a class="patient-button patient-secondary" href="#reports" data-patient-view="reports">View My Reports <span class="patient-icon patient-directional" aria-hidden="true">&#xf061;</span></a>
+              </div>
+            </div>
+            <div class="patient-hero-media"><img src="../assests/images/home1-hero-small.webp" alt="" width="640" height="420" fetchpriority="high"></div>
+          </div>
+          <div class="patient-section-heading"><h2>Health at a glance</h2><time data-patient-today></time></div>
+          <div class="patient-metrics" data-patient-overview-metrics></div>
+          <div class="patient-overview-split">
+            <section class="patient-card patient-feature" aria-label="Next appointment" data-patient-next-appointment></section>
+            <section class="patient-card">
+              <div class="patient-card-heading"><h2>Quick Actions</h2></div>
+              <div class="patient-quick-grid">
+                <a href="#tests" data-patient-view="tests"><span class="patient-symbol" aria-hidden="true"><span class="patient-icon">&#xf492;</span></span>Book Blood Test</a>
+                <button type="button" data-patient-action="latest-report"><span class="patient-symbol patient-blue" aria-hidden="true"><span class="patient-icon">&#xf019;</span></span>Download Report</button>
+                <a href="homecollection.html"><span class="patient-symbol patient-sand" aria-hidden="true"><span class="patient-icon">&#xf015;</span></span>Schedule Home Collection</a>
+                <a href="#chat" data-patient-view="chat"><span class="patient-symbol patient-violet" aria-hidden="true"><span class="patient-icon">&#xf086;</span></span>Contact Support</a>
+              </div>
+            </section>
+          </div>
+          <div class="patient-section-heading"><h2>Health analytics</h2><a class="patient-link" href="#analytics" data-patient-view="analytics">View Health Analytics <span class="patient-icon patient-directional" aria-hidden="true">&#xf061;</span></a></div>
+          <div class="patient-chart-grid" data-patient-overview-charts></div>
+          <div class="patient-overview-split">
+            <section class="patient-card"><div class="patient-card-heading"><h2>Recent Reports</h2><a class="patient-link" href="#reports" data-patient-view="reports">All reports</a></div><div data-patient-recent-reports></div></section>
+            <section class="patient-card"><div class="patient-card-heading"><h2>Recent Activity</h2></div><ol class="patient-timeline" data-patient-activity></ol></section>
+          </div>
+        </section>
+
+        <section class="patient-view" id="appointments" aria-labelledby="patient-appointments-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-appointments-heading" tabindex="-1">Your appointment calendar</h2><p>See scheduled visits and manage demo appointment requests.</p></div><a class="patient-button patient-primary" href="#tests" data-patient-view="tests">Book a Test</a></div>
+          <div class="patient-appointment-layout">
+            <section class="patient-card" aria-label="Appointment calendar">
+              <div class="patient-card-heading patient-calendar-header">
+                <h3 data-patient-month></h3>
+                <div class="patient-actions">
+                  <button type="button" class="patient-icon-button patient-outlined" aria-label="Previous month" data-patient-action="calendar-prev"><span class="patient-icon patient-directional" aria-hidden="true">&#xf053;</span></button>
+                  <button type="button" class="patient-button patient-secondary" data-patient-action="calendar-today">Today</button>
+                  <button type="button" class="patient-icon-button patient-outlined" aria-label="Next month" data-patient-action="calendar-next"><span class="patient-icon patient-directional" aria-hidden="true">&#xf054;</span></button>
+                </div>
+              </div>
+              <div class="patient-calendar" data-patient-calendar></div>
+              <p class="patient-muted patient-calendar-note">A dot marks a date with a demo appointment.</p>
+            </section>
+            <section class="patient-card patient-appointment-agenda" aria-label="Appointment agenda" data-patient-agenda></section>
+          </div>
+          <section class="patient-card" aria-labelledby="patient-appointment-history"><div class="patient-card-heading"><h3 id="patient-appointment-history">Appointment history</h3></div><div data-patient-table="appointments"></div></section>
+        </section>
+
+        <section class="patient-view" id="tests" aria-labelledby="patient-tests-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-tests-heading" tabindex="-1">Find the Right Diagnostic Test.</h2><p>Explore the test catalogue. All prices are illustrative.</p></div><a class="patient-link" href="test.html">Public test catalogue <span class="patient-icon patient-directional" aria-hidden="true">&#xf061;</span></a></div>
+          <form class="patient-card patient-filter-bar" data-patient-filters="tests">
+            <label>Search tests<input type="search" name="query" placeholder="Name or keyword"></label>
+            <label>Category<select name="category" data-patient-test-categories></select></label>
+            <label>Sort by<select name="sort"><option value="catalogue">Catalogue order</option><option value="name">Name A–Z</option><option value="price">Price low to high</option><option value="price-desc">Price high to low</option></select></label>
+            <button class="patient-button patient-secondary" type="reset">Clear filters</button>
+          </form>
+          <div class="patient-selection" data-patient-test-selection></div>
+          <p class="patient-muted" role="status" data-patient-test-count></p>
+          <div class="patient-test-grid" data-patient-test-results></div>
+        </section>
+
+        <section class="patient-view" id="packages" aria-labelledby="patient-packages-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-packages-heading" tabindex="-1">Wellness packages</h2><p>Compare included tests and illustrative package prices.</p></div><button type="button" class="patient-button patient-secondary" data-patient-action="compare">Compare packages</button></div>
+          <div class="patient-selection" data-patient-package-selection hidden></div>
+          <div class="patient-package-grid" data-patient-packages></div>
+        </section>
+
+        <section class="patient-view" id="reports" aria-labelledby="patient-reports-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-reports-heading" tabindex="-1">Your report library</h2><p>Track synthetic lab reports and download sample documents.</p></div><div class="patient-actions"><a class="patient-link" href="report.html#track-report">Public report tracker</a><a class="patient-link" href="report.html#download-report">Report access</a></div></div>
+          <div class="patient-metrics patient-metrics-three" data-patient-report-metrics></div>
+          <section class="patient-card" aria-labelledby="patient-report-library"><div class="patient-card-heading"><h3 id="patient-report-library">Digital reports</h3></div><div data-patient-table="reports"></div></section>
+        </section>
+
+        <section class="patient-view" id="analytics" aria-labelledby="patient-analytics-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-analytics-heading" tabindex="-1">Health data over time</h2><p>Explore synthetic measurements and diagnostic activity.</p></div><label class="patient-field">Chart date range<select data-patient-chart-range><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label></div>
+          <p class="patient-callout"><span class="patient-icon" aria-hidden="true">&#xf05a;</span> All measurements are synthetic. Discuss actual laboratory results with a qualified healthcare professional.</p>
+          <div class="patient-chart-grid patient-analytics-grid" data-patient-analytics></div>
+        </section>
+
+        <section class="patient-view" id="collection" aria-labelledby="patient-collection-heading" data-patient-module hidden>
+          <div class="patient-hero patient-collection-hero">
+            <div class="patient-hero-copy"><h2 id="patient-collection-heading" tabindex="-1">Sample collection at home</h2><p>Review your demo collection requests and see where each sample is in the process.</p><div class="patient-actions"><a class="patient-button patient-primary" href="homecollection.html">Schedule Home Collection <span class="patient-icon patient-directional" aria-hidden="true">&#xf061;</span></a></div></div>
+            <div class="patient-hero-media"><img src="../assests/images/home1-collection-small.webp" width="640" height="400" alt="" loading="lazy"></div>
+          </div>
+          <div class="patient-collection-layout">
+            <section class="patient-card" aria-labelledby="patient-collection-upcoming"><div class="patient-card-heading"><h3 id="patient-collection-upcoming">Upcoming requests</h3></div><div data-patient-collection-list></div></section>
+            <section class="patient-card" aria-label="Collection request details" data-patient-collection-detail></section>
+          </div>
+          <section class="patient-card" aria-labelledby="patient-collection-history"><div class="patient-card-heading"><h3 id="patient-collection-history">Collection history</h3></div><div data-patient-table="collection"></div></section>
+        </section>
+
+        <section class="patient-view" id="payments" aria-labelledby="patient-payments-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-payments-heading" tabindex="-1">Billing and invoices</h2><p>Review synthetic INR transactions and sample invoices.</p></div><button class="patient-button patient-secondary" type="button" data-patient-action="export-payments"><span class="patient-icon" aria-hidden="true">&#xf019;</span> Export payment history</button></div>
+          <div class="patient-metrics patient-billing-summary" data-patient-payment-metrics></div>
+          <section class="patient-card" aria-labelledby="patient-payment-history"><div class="patient-card-heading"><h3 id="patient-payment-history">Payment history</h3></div><div data-patient-table="payments"></div></section>
+        </section>
+
+        <section class="patient-view" id="chat" aria-labelledby="patient-chat-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-chat-heading" tabindex="-1">Patient support inbox</h2><p>Try a demo conversation with the Vitala Lab support desks.</p></div><a class="patient-link" href="contact.html">Contact page</a></div>
+          <div class="patient-messenger" data-patient-messenger>
+            <section class="patient-inbox" aria-label="Conversations">
+              <label class="patient-field">Search conversations<input type="search" placeholder="Search by support team" data-patient-chat-search></label>
+              <div data-patient-conversations></div>
+            </section>
+            <section class="patient-conversation" aria-label="Active conversation">
+              <div class="patient-chat-header" data-patient-chat-header></div>
+              <div class="patient-chat-log" aria-label="Messages" tabindex="0" data-patient-chat-log></div>
+              <p class="patient-typing" data-patient-typing hidden>Demo support is typing…</p>
+              <form class="patient-composer" data-patient-composer>
+                <label class="visually-hidden" for="patient-message">Demo message</label>
+                <input id="patient-message" type="text" maxlength="500" autocomplete="off" placeholder="Write a fictional message…" required dir="auto">
+                <div class="patient-composer-actions">
+                  <button class="patient-icon-button patient-outlined" type="button" title="Insert emoji" aria-label="Insert emoji" aria-haspopup="dialog" data-patient-action="emoji"><span class="patient-icon" aria-hidden="true">&#xf118;</span></button>
+                  <button class="patient-icon-button patient-outlined" type="button" title="Add sample attachment" aria-label="Add sample attachment" aria-haspopup="dialog" data-patient-action="attachment"><span class="patient-icon" aria-hidden="true">&#xf0c6;</span></button>
+                  <button class="patient-button patient-primary" type="submit">Send <span class="patient-icon patient-directional" aria-hidden="true">&#xf1d8;</span></button>
+                </div>
+                <p class="patient-muted" data-patient-attachment hidden></p>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="patient-view" id="notifications" aria-labelledby="patient-notifications-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-notifications-heading" tabindex="-1">Notifications and reminders</h2><p>Review demo updates in one place.</p></div><button class="patient-button patient-secondary" type="button" data-patient-action="notice-all">Mark all as read</button></div>
+          <section class="patient-card">
+            <form class="patient-filter-bar" data-patient-filters="notices">
+              <label>Show<select name="read"><option value="">All notifications</option><option value="unread">Unread notifications</option></select></label>
+              <label>Category<select name="category" data-patient-notice-categories></select></label>
+            </form>
+            <ol class="patient-timeline patient-notice-timeline" data-patient-notices></ol>
+          </section>
+        </section>
+
+        <section class="patient-view" id="profile" aria-labelledby="patient-profile-heading" data-patient-module hidden>
+          <header class="patient-profile-banner">
+            <span class="patient-avatar patient-avatar-large" data-patient-initials>AM</span>
+            <div><h2 id="patient-profile-heading" tabindex="-1" data-patient-name>Alex Morgan</h2><p>Demo patient · <bdi data-patient-reference></bdi></p></div>
+            <button class="patient-button patient-primary" type="button" data-patient-action="edit-profile">Edit Profile</button>
+          </header>
+          <p class="patient-callout">Use fictional information. Profile edits apply to the current demo session.</p>
+          <form class="patient-profile-form" data-patient-profile-form autocomplete="off">
+            <fieldset class="patient-card" disabled>
+              <legend>Personal information</legend>
+              <div class="patient-form-grid">
+                <label>Full name<input name="name" required maxlength="70"></label>
+                <label>Email address<input name="email" type="email" dir="ltr" pattern=".+@example\.test" title="Use an address ending in @example.test" required maxlength="100"></label>
+                <label>Mobile number<input name="mobile" type="tel" dir="ltr" inputmode="tel" pattern="(?:\+91 )?0{5} ?0{5}" title="Use the fictional number +91 00000 00000" required></label>
+                <label>Date of birth<input name="birth" type="date" required></label>
+                <label>Preferred contact method<select name="contact"><option>Email</option><option>Mobile</option></select></label>
+              </div>
+            </fieldset>
+            <fieldset class="patient-card" disabled>
+              <legend>Address information</legend>
+              <div class="patient-form-grid">
+                <label>Address line 1<input name="address" required maxlength="100"></label>
+                <label>Address line 2<input name="address2" maxlength="100"></label>
+                <label>City<input name="city" required maxlength="55"></label>
+                <label>State<input name="state" required maxlength="55"></label>
+                <label>PIN code<input name="pin" dir="ltr" inputmode="numeric" pattern="[0-9]{6}" required maxlength="6" title="Enter six digits"></label>
+              </div>
+            </fieldset>
+            <div class="patient-actions" data-patient-profile-actions hidden><button type="submit" class="patient-button patient-primary">Save demo profile</button><button type="button" class="patient-button patient-secondary" data-patient-action="cancel-profile">Cancel</button></div>
+            <p class="patient-muted" role="status" data-patient-profile-status></p>
+          </form>
+        </section>
+
+        <section class="patient-view" id="settings" aria-labelledby="patient-settings-heading" data-patient-module hidden>
+          <div class="patient-page-heading"><div><h2 id="patient-settings-heading" tabindex="-1">Portal preferences</h2><p>Choose your display options and demo account preferences.</p></div></div>
+          <div class="patient-settings-grid">
+            <section class="patient-card patient-settings-card" aria-labelledby="patient-appearance">
+              <h3 id="patient-appearance"><span class="patient-icon" aria-hidden="true">&#xf1fc;</span> Appearance</h3>
+              <label class="patient-field">Color theme<select data-patient-theme><option value="light">Light</option><option value="dark">Dark</option></select></label>
+              <label class="patient-field">Layout direction<select data-patient-direction><option value="ltr">Left to right (LTR)</option><option value="rtl">Right to left (RTL)</option></select></label>
+            </section>
+            <form class="patient-card patient-settings-card" aria-labelledby="patient-reminder-settings" data-patient-preferences>
+              <h3 id="patient-reminder-settings"><span class="patient-icon" aria-hidden="true">&#xf0f3;</span> Notification preferences</h3>
+              <p class="patient-muted">These choices control which categories appear in the demo header bell.</p>
+              <label class="patient-switch"><input type="checkbox" name="appointments" checked> Appointment updates</label>
+              <label class="patient-switch"><input type="checkbox" name="reports" checked> Report notifications</label>
+              <label class="patient-switch"><input type="checkbox" name="collection" checked> Home collection updates</label>
+              <label class="patient-switch"><input type="checkbox" name="chat" checked> Support messages</label>
+            </form>
+            <form class="patient-card patient-settings-card" aria-labelledby="patient-account-settings" data-patient-account-form>
+              <h3 id="patient-account-settings"><span class="patient-icon" aria-hidden="true">&#xf007;</span> Account settings</h3>
+              <label class="patient-field">Preferred language<select name="language"><option>English</option><option>Hindi</option><option>Tamil</option></select></label>
+              <p class="patient-muted">Language is a session preference. Portal content is in English.</p>
+              <label class="patient-field">Preferred contact method<select name="contact"><option>Email</option><option>Mobile</option></select></label>
+            </form>
+            <section class="patient-card patient-settings-card" aria-labelledby="patient-privacy">
+              <h3 id="patient-privacy"><span class="patient-icon" aria-hidden="true">&#xf023;</span> Privacy and security</h3>
+              <p>Only the theme and layout direction are saved in this browser. Demo messages, profile edits, and records live in the current page session.</p>
+              <p class="patient-muted">Password management is unavailable in this static demo. Real patient access requires an authenticated service.</p>
+            </section>
+          </div>
+        </section>
+
+        <footer class="patient-footer"><span>Vitala Lab Patient Portal</span><span>Synthetic demonstration data</span></footer>
+      </main>
+    </div>
+
+    <dialog class="patient-dialog" aria-labelledby="patient-dialog-title" data-patient-dialog>
+      <div class="patient-dialog-heading">
+        <h2 id="patient-dialog-title"></h2>
+        <form method="dialog"><button class="patient-icon-button patient-outlined" aria-label="Close dialog" title="Close"><span class="patient-icon" aria-hidden="true">&#xf00d;</span></button></form>
+      </div>
+      <div class="patient-dialog-content" data-patient-dialog-content></div>
+    </dialog>
+    <div class="patient-toast" role="status" aria-atomic="true" data-patient-status></div>
+    <div class="visually-hidden" aria-live="polite" data-patient-chat-status></div>
+  </div>
+</body>
+</html>

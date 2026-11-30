@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the Vitala Lab sample catalogue, compare diagnostic tests and health screening packages, and preview home sample collection.">
+  <title>Diagnostic Tests &amp; Health Packages | Vitala Lab</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+</head>
+<body class="site-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header></header>
+  <main class="tests-page" id="main-content" tabindex="-1" data-tests-page>
+    <!-- 1. Diagnostic hero and shared catalogue search -->
+    <section class="tests-hero" aria-labelledby="tests-hero-heading">
+      <div class="container tests-hero-container">
+        <div class="tests-hero-layout">
+          <div class="tests-hero-copy">
+            <nav aria-label="Breadcrumb">
+              <ol class="breadcrumbs">
+                <li><a href="../index.html">Home</a></li>
+                <li aria-current="page">Tests &amp; Packages</li>
+              </ol>
+            </nav>
+            <p class="eyebrow">Discover Our Diagnostic Services</p>
+            <h1 id="tests-hero-heading">Explore Tests.<br> <span>Discover Better&nbsp;Health.</span></h1>
+            <p class="tests-description">Browse essential laboratory tests and thoughtfully organized health packages, with convenient options for booking and sample collection.</p>
+          </div>
+          <figure class="tests-hero-media">
+            <img src="../assests/images/tests-hero.webp" width="1120" height="747"
+              srcset="../assests/images/tests-hero-small.webp 640w, ../assests/images/tests-hero.webp 1120w"
+              sizes="(min-width: 58rem) 46vw, 90vw" alt="Gloved laboratory scientist arranging capped sample tubes beside a clinical analyzer" fetchpriority="high">
+          </figure>
+        </div>
+        <form class="tests-search" role="search" aria-label="Search tests and packages" data-tests-search>
+          <div class="form-field tests-search-query">
+            <label class="tests-field-label" for="tests-query">Search blood tests, profiles, or packages</label>
+            <input class="form-control" type="search" name="q" id="tests-query" placeholder="e.g. CBC or wellness" autocomplete="off" dir="auto">
+          </div>
+          <div class="form-field tests-search-category">
+            <label class="tests-field-label" for="tests-category">Category</label>
+            <select class="form-control" name="category" id="tests-category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div class="tests-search-actions">
+            <button class="btn btn-primary" type="submit"><span class="tests-icon" aria-hidden="true">&#xf002;</span> Search</button>
+            <button class="btn btn-outline" type="button" data-tests-clear>Clear Filters</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. Category navigation and test results -->
+    <section class="section tests-collection" id="all-tests" aria-labelledby="all-tests-title" tabindex="-1">
+      <div class="container">
+        <div class="tests-heading">
+          <p class="eyebrow">Our Diagnostic Collection</p>
+          <h2 id="all-tests-title">Find the Right Test for Your Needs.</h2>
+          <p class="tests-description">Explore commonly requested laboratory tests and screening profiles in one convenient place.</p>
+        </div>
+        <div class="tests-category-strip" role="group" aria-label="Filter by category" data-tests-categories></div>
+        <div class="tests-results-meta">
+          <p class="tests-result-count" role="status" data-tests-count></p>
+          <p class="tests-note">Demo prices and preparation notes. Confirm instructions with your laboratory or clinician.</p>
+        </div>
+        <div class="tests-grid" data-tests-grid></div>
+        <div class="tests-empty" data-tests-empty="test" hidden>
+          <h3>No tests match your filters.</h3>
+          <p>Try a shorter search or choose another category.</p>
+          <button type="button" class="btn btn-outline" data-tests-clear>Clear Filters</button>
+        </div>
+        <noscript><p>Enable JavaScript to browse and filter the sample catalogue.</p></noscript>
+      </div>
+    </section>
+
+    <!-- 3. Signature health packages -->
+    <section class="section tests-packages" id="packages" aria-labelledby="packages-title" tabindex="-1">
+      <div class="container">
+        <div class="tests-heading">
+          <p class="eyebrow">Curated Health Screening</p>
+          <h2 id="packages-title">Comprehensive Packages for Every Wellness Goal.</h2>
+          <p class="tests-description">Explore preventive screening options organized around different health priorities.</p>
+        </div>
+        <p class="tests-note tests-package-note">Illustrative package inclusions and prices</p>
+        <div class="tests-package-layout" data-tests-packages></div>
+        <div class="tests-empty" data-tests-empty="package" hidden>
+          <h3>No packages match your filters.</h3>
+          <p>Clear the filters to compare all demo packages.</p>
+          <button type="button" class="btn btn-outline" data-tests-clear>Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive diagnostic information studio -->
+    <section class="section tests-studio" id="test-details" aria-labelledby="details-title" tabindex="-1">
+      <div class="container">
+        <div class="tests-heading">
+          <p class="eyebrow">Inside Each Test</p>
+          <h2 id="details-title">Test Details</h2>
+          <p class="tests-description">Review a sample type, example parameters, and what to confirm before booking.</p>
+        </div>
+        <div class="tests-detail-layout">
+          <div class="tests-detail-sidebar">
+            <h3 class="tests-sidebar-title">Featured Tests</h3>
+            <div class="tests-detail-items" role="group" aria-label="Featured diagnostic tests" data-tests-featured></div>
+            <div class="form-field tests-detail-picker">
+              <label class="tests-field-label" for="tests-detail-select">Choose a test or package</label>
+              <select class="form-control" id="tests-detail-select" aria-controls="tests-detail-content"></select>
+            </div>
+          </div>
+          <div class="tests-detail-panel" id="tests-detail-content">
+            <h3 data-tests-detail-name aria-live="polite" aria-atomic="true"></h3>
+            <div class="tests-detail-body" data-tests-detail-body></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Home sample collection -->
+    <section class="tests-home" aria-labelledby="tests-home-heading">
+      <div class="tests-home-banner">
+        <figure class="tests-home-media">
+          <img src="../assests/images/tests-collection.webp" width="1440" height="720" alt="Healthcare professional discussing a sealed collection kit with a visitor at home" loading="lazy">
+        </figure>
+        <div class="container tests-home-layout">
+          <div class="tests-home-copy">
+            <div class="tests-heading">
+          <p class="eyebrow">Diagnostics at Your Doorstep</p>
+          <h2 id="tests-home-heading">Convenient Testing, From the Comfort of Home.</h2>
+          <p class="tests-description">Arrange a sample collection appointment at a suitable time and enjoy a simpler diagnostic testing experience.</p>
+        </div>
+            <a class="btn btn-primary btn-lg" href="homecollection.html">Schedule Home Collection <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span></a>
+          </div>
+        </div>
+      </div>
+      <ul class="container tests-home-highlights" role="list">
+        <li><span class="tests-icon" aria-hidden="true">&#xf274;</span> Flexible Appointment Requests</li>
+        <li><span class="tests-icon" aria-hidden="true">&#xf492;</span> Professional Sample Collection</li>
+        <li><span class="tests-icon" aria-hidden="true">&#xf477;</span> Digital Report Access</li>
+      </ul>
+    </section>
+
+    <!-- 6. Editorial quality index -->
+    <section class="section tests-quality" aria-labelledby="tests-quality-heading">
+      <div class="container tests-quality-layout">
+        <div class="tests-quality-intro">
+          <div class="tests-heading">
+            <p class="eyebrow">The Difference Is in the Details</p>
+            <h2 id="tests-quality-heading">Thoughtful Diagnostics. Reliable Experiences.</h2>
+            <p class="tests-description">Explore the principles that shape our approach to laboratory services and patient support.</p>
+          </div>
+          <nav class="tests-quality-guide" aria-labelledby="tests-quality-guide-heading">
+            <h3 id="tests-quality-guide-heading">From Booking to Results</h3>
+            <ul class="tests-quality-guide-links" role="list">
+              <li>
+                <a href="#test-details">
+                  <span class="tests-quality-guide-icon tests-icon" aria-hidden="true">&#xf0c3;</span>
+                  <span><strong>Review Test Details</strong><span>Check the sample type and preparation notes.</span></span>
+                  <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span>
+                </a>
+              </li>
+              <li>
+                <a href="homecollection.html#book-home-collection">
+                  <span class="tests-quality-guide-icon tests-icon" aria-hidden="true">&#xf015;</span>
+                  <span><strong>Preview Home Collection</strong><span>See what you’ll need to request a visit.</span></span>
+                  <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span>
+                </a>
+              </li>
+              <li>
+                <a href="report.html#track-report">
+                  <span class="tests-quality-guide-icon tests-icon" aria-hidden="true">&#xf15c;</span>
+                  <span><strong>Try Report Tracking</strong><span>Use a sample reference to check report status.</span></span>
+                  <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <ol class="tests-quality-index" role="list">
+          <li>
+            <span class="tests-quality-number" aria-hidden="true">01</span>
+            <div><h3>Quality-Focused Processes</h3><p>Defined steps support consistent sample identification, handling, and reporting.</p></div>
+          </li>
+          <li>
+            <span class="tests-quality-number" aria-hidden="true">02</span>
+            <div><h3>Modern Laboratory Technology</h3><p>Diagnostic instruments are part of an organized laboratory workflow.</p></div>
+          </li>
+          <li>
+            <span class="tests-quality-number" aria-hidden="true">03</span>
+            <div><h3>Convenient Booking Experience</h3><p>Browse tests and bring your selection into the home collection request.</p></div>
+          </li>
+          <li>
+            <span class="tests-quality-number" aria-hidden="true">04</span>
+            <div><h3>Secure Report Access</h3><p>The reports page brings tracking and access instructions together.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Test preparation and booking questions -->
+    <section class="section tests-faq" aria-labelledby="tests-faq-heading">
+      <div class="container tests-faq-layout">
+        <div class="tests-faq-intro">
+          <div class="tests-heading">
+          <p class="eyebrow">Helpful Answers</p>
+          <h2 id="tests-faq-heading">Everything You Need to Know Before Your Test.</h2>
+          <p class="tests-description">Find answers about checkups, booking, and report access.</p>
+        </div>
+          <figure class="tests-faq-media">
+            <img src="../assests/images/tests-faq.webp" width="800" height="600" alt="Clinician answering a patient’s questions in a consultation room" loading="lazy">
+          </figure>
+        </div>
+        <div class="tests-faq-list">
+          <details name="tests-faq">
+            <summary><span>How do I book a diagnostic test?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">Choose <strong>Book Test</strong> on a catalogue entry to bring your selection into the <a href="homecollection.html">Home Collection</a> form. The form lets you preview a request.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>Can I schedule home sample collection?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">Use the <a href="homecollection.html">Home Collection</a> form to try a request with a preferred date and time. Confirm availability and service areas with the laboratory for a real appointment.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>Do all blood tests require fasting?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">Fasting requirements depend on the specific test and how the laboratory performs it. Follow the instructions from your laboratory or clinician and ask them if you are unsure.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>How will I receive my report?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">The <a href="report.html#download-report">Download Reports</a> section shows the report access options in this template. Confirm delivery and access details with the laboratory for a real test.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>Can I book multiple tests together?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">The catalogue includes demo packages that combine several tests. <a href="contact.html">Ask patient support</a> about arranging individual tests together and coordinating their preparation.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>How can I check the status of my report?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">Open <a href="report.html#track-report">Track Your Report</a> to see how the tracking form uses a report reference. For a real test, use the reference supplied by your laboratory.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>Can I reschedule a booking?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer"><a href="contact.html">Contact the laboratory</a> with your appointment details to ask about available changes and the applicable rescheduling policy.</p>
+          </details>
+          <details name="tests-faq">
+            <summary><span>How do I contact patient support?</span><span class="tests-faq-toggle" aria-hidden="true"></span></summary>
+            <p class="tests-faq-answer">Visit <a href="contact.html">Contact Us</a> and choose the topic that best matches your question.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Booking and consultation assistance -->
+    <section class="section tests-cta" aria-labelledby="tests-cta-heading">
+      <div class="container tests-cta-layout">
+        <div class="tests-cta-copy">
+          <div class="tests-heading">
+          <p class="eyebrow">Ready to Take the Next Step?</p>
+          <h2 id="tests-cta-heading">Your Health Journey Starts With the Right Test.</h2>
+          <p class="tests-description">Explore diagnostic services, select a health package, or arrange a convenient home sample collection appointment.</p>
+        </div>
+          <div class="cluster tests-cta-buttons">
+            <a class="btn btn-primary btn-lg" href="homecollection.html">Book a Test <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span></a>
+            <a class="btn btn-outline btn-lg" href="contact.html">Contact Our Team</a>
+          </div>
+        </div>
+        <aside class="tests-help" aria-labelledby="tests-help-heading">
+          <h3 id="tests-help-heading">Need Assistance Choosing?</h3>
+          <ul role="list">
+            <li><a href="#all-tests" data-tests-show-all><span class="tests-icon" aria-hidden="true">&#xf492;</span> <span>Explore All Tests</span> <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span></a></li>
+            <li><a href="#packages" data-tests-show-all><span class="tests-icon" aria-hidden="true">&#xf46d;</span> <span>Compare Health Packages</span> <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span></a></li>
+            <li><a href="contact.html"><span class="tests-icon" aria-hidden="true">&#xf590;</span> <span>Contact Patient Support</span> <span class="tests-icon tests-icon--directional" aria-hidden="true">&#xf061;</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="stackly-footer" data-site-footer></footer>
+</body>
+</html>

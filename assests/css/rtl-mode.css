@@ -1,0 +1,137 @@
+/* Logical properties handle layout and spacing. Mirror only directional graphics. */
+:root[dir="rtl"] .icon--arrow,
+:root[dir="rtl"] .icon--sample {
+  scale: -1 1;
+}
+
+/* Chevron rotation is physical. Keep this disclosure indicator pointing down. */
+:root[dir="rtl"] .icon--chevron { rotate: -45deg; }
+:root[dir="rtl"] .dropdown-toggle[aria-expanded="true"] .icon--chevron { rotate: 135deg; }
+:root[dir="rtl"] .icon--home::after { rotate: -45deg; }
+:root[dir="rtl"] .hero { background: linear-gradient(250deg, var(--color-background-soft), var(--color-hero-wash)); }
+
+/* Preserve English punctuation in the RTL preview without changing layout direction. */
+:root[dir="rtl"] { --english-text-align: right; }
+:root[dir="rtl"] .text-start { --english-text-align: right; }
+:root[dir="rtl"] .text-center { --english-text-align: center; }
+:root[dir="rtl"] .text-end { --english-text-align: left; }
+:root[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, p):lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+:root[dir="rtl"] .site-brand > span { direction: ltr; }
+
+/* Identifiers, email addresses and reference numbers still read left to right. */
+:root[dir="rtl"] .form-control[dir="ltr"] { text-align: end; }
+
+/* Home Page 1 */
+:root[dir="rtl"] .home1-hero {
+  background: radial-gradient(ellipse at 22% 40%, var(--color-surface-alt), transparent 68%),
+    var(--color-background-soft);
+}
+:root[dir="rtl"] :is(.home1-icon--arrow-left, .home1-icon--arrow-right) { scale: -1 1; }
+:root[dir="rtl"] .home1-cta-panel {
+  background: linear-gradient(230deg, var(--home1-night), var(--home1-night-deep));
+}
+@media (min-width: 62rem) {
+  :root[dir="rtl"] .home1-collection-image img { scale: -1 1; }
+}
+
+/* Stackly premium footer */
+:root[dir="rtl"] .stackly-footer { --stackly-footer-pattern-origin: 2% 8%; }
+:root[dir="rtl"] .stackly-footer-input { text-align: end; }
+:root[dir="rtl"] .stackly-footer-icon--arrow { scale: -1 1; }
+@media (max-width: 47.999rem) {
+  :root[dir="rtl"] .stackly-footer-bottom { --english-text-align: center; }
+}
+
+/* Home Page 2 */
+:root[dir="rtl"] .home2-icon--directional { scale: -1 1; }
+:root[dir="rtl"] :is(.home2-service-text, .home2-help-text) > span:lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+@media (min-width: 58rem) {
+  :root[dir="rtl"] .home2-hero-media img { scale: -1 1; }
+  :root[dir="rtl"] .home2-hero-media::after {
+    background: linear-gradient(to top, rgb(7 23 39 / .93), transparent 27%),
+      linear-gradient(to left, rgb(7 23 39 / .75), rgb(7 23 39 / .10) 80%);
+  }
+}
+
+/* About Us */
+:root[dir="rtl"] .about-icon--directional { scale: -1 1; }
+@media (min-width: 62rem) {
+  :root[dir="rtl"] .about-hero-media img { scale: -1 1; }
+}
+
+/* Tests & Packages */
+:root[dir="rtl"] .tests-icon--directional { scale: -1 1; }
+:root[dir="rtl"] .tests-quality-guide-links strong + span:lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+:root[dir="rtl"] .tests-search-query .form-control { text-align: right; }
+:root[dir="rtl"] .tests-faq-list summary > span:first-child:lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+
+/* Reports */
+:root[dir="rtl"] .reports-page :is(.reports-faq summary > span, .reports-lookup label, .reports-result dt, .reports-document dt):lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+:root[dir="rtl"] .reports-demo-select select { text-align: right; }
+
+/* Home Collection */
+:root[dir="rtl"] .homecollection-page { --homecollection-map-origin: 87% 53%; }
+:root[dir="rtl"] .homecollection-page :is(.homecollection-faq summary > span, .homecollection-fields label, .homecollection-review dt, .homecollection-appointment strong):lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+:root[dir="rtl"] .homecollection-fields input[type="date"] { text-align: right; }
+@media (min-width: 51rem) {
+  :root[dir="rtl"] .homecollection-journey-list li:nth-child(odd) { --english-text-align: left; }
+}
+
+/* Contact Us */
+:root[dir="rtl"] .contact-page { --contact-map-angle: 32deg; }
+:root[dir="rtl"] .contact-page :is(.contact-faq summary > span, .contact-form-fields label, .contact-timetable th, .contact-timetable td, address):lang(en) {
+  unicode-bidi: plaintext;
+  text-align: var(--english-text-align);
+}
+
+/* Laboratory admin workspace */
+:root[dir="rtl"] .admin-nav-link[aria-current="page"] { box-shadow: inset -3px 0 var(--admin-mint); }
+:root[dir="rtl"] .admin-page :is(.admin-welcome time, .admin-search-trigger kbd, .admin-profile-form input, .admin-facts dt):lang(en) {
+  unicode-bidi: plaintext;
+}
+:root[dir="rtl"] .admin-work-order .admin-reference { direction: ltr; text-align: end; }
+@media (max-width: 54.999rem) {
+  :root[dir="rtl"] .admin-sidebar { transform: translateX(100%); }
+  :root[dir="rtl"] .admin-shell[data-drawer-open] .admin-sidebar { transform: none; }
+}
+@media (min-width: 57rem) {
+  :root[dir="rtl"] .tests-home-media img { scale: -1 1; }
+  :root[dir="rtl"] .tests-home-media::after {
+    background: linear-gradient(to left, rgb(9 28 43 / .74), rgb(9 28 43 / .22) 74%, transparent);
+  }
+}
+
+/* Patient portal */
+:root[dir="rtl"] .patient-directional { scale: -1 1; }
+:root[dir="rtl"] .patient-hero-media::after { background: linear-gradient(to left, var(--patient-hero-bg), transparent 29%); }
+:root[dir="rtl"] .patient-message p { border-radius: .85rem .85rem .25rem .85rem; }
+:root[dir="rtl"] .patient-message[data-outgoing] p { border-radius: .85rem .85rem .85rem .25rem; }
+:root[dir="rtl"] .patient-toast { unicode-bidi: plaintext; }
+@media (max-width: 57.999rem) {
+  :root[dir="rtl"] .patient-sidebar { transform: translateX(100%); }
+  :root[dir="rtl"] .patient-shell[data-drawer-open] .patient-sidebar { transform: none; }
+}
+@media (max-width: 42rem) {
+  :root[dir="rtl"] .patient-hero-media::after { background: linear-gradient(to bottom, var(--patient-hero-bg), transparent 18%); }
+}
+
+
+:root[dir="rtl"] .patient-dialog[data-patient-drawer] { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }

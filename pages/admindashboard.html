@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vitala Lab laboratory operations dashboard demo with synthetic appointments, workflow, analytics and messaging.">
+  <title>Laboratory Admin Dashboard | Vitala Lab</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+  <script src="../assests/js/vendor/chart.umd.min.js" defer></script>
+  <script src="../assests/js/dashboard.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="admin-shell" data-admin>
+    <button class="admin-backdrop" type="button" aria-label="Close sidebar" tabindex="-1" data-admin-drawer-close hidden></button>
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin sidebar">
+      <div class="admin-sidebar-brand">
+        <a class="admin-brand" href="../index.html" aria-label="Vitala Lab website">
+          <img src="../assests/images/vitala-mark.png" width="38" height="38" alt="">
+          <span class="admin-brand-text">Vitala<span>Lab</span></span>
+        </a>
+        <button class="admin-icon-button" type="button" aria-label="Close navigation" title="Close navigation" data-admin-drawer-close><span class="admin-icon" aria-hidden="true">&#xf00d;</span></button>
+      </div>
+      <div class="admin-sidebar-scroll">
+        <p class="admin-sidebar-caption">LAB MANAGEMENT</p>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <div class="admin-nav-group">
+            <p class="admin-nav-label">Overview</p>
+            <ul role="list">
+              <li><a href="#overview" class="admin-nav-link" data-admin-route="overview" aria-label="Dashboard Overview" aria-current="page"><span class="admin-icon" aria-hidden="true">&#xf009;</span><span class="admin-nav-text">Dashboard Overview</span></a></li>
+            </ul>
+          </div>
+          <div class="admin-nav-group">
+            <p class="admin-nav-label">Operations</p>
+            <ul role="list">
+              <li><a href="#appointments" class="admin-nav-link" data-admin-route="appointments" aria-label="Appointments"><span class="admin-icon" aria-hidden="true">&#xf274;</span><span class="admin-nav-text">Appointments</span></a></li>
+              <li><a href="#patients" class="admin-nav-link" data-admin-route="patients" aria-label="Patients"><span class="admin-icon" aria-hidden="true">&#xf0c0;</span><span class="admin-nav-text">Patients</span></a></li>
+              <li><a href="#tests" class="admin-nav-link" data-admin-route="tests" aria-label="Laboratory Tests"><span class="admin-icon" aria-hidden="true">&#xf492;</span><span class="admin-nav-text">Laboratory Tests</span></a></li>
+              <li><a href="#packages" class="admin-nav-link" data-admin-route="packages" aria-label="Health Packages"><span class="admin-icon" aria-hidden="true">&#xf46d;</span><span class="admin-nav-text">Health Packages</span></a></li>
+              <li><a href="#collections" class="admin-nav-link" data-admin-route="collections" aria-label="Home Collection"><span class="admin-icon" aria-hidden="true">&#xf015;</span><span class="admin-nav-text">Home Collection</span></a></li>
+              <li><a href="#reports" class="admin-nav-link" data-admin-route="reports" aria-label="Reports"><span class="admin-icon" aria-hidden="true">&#xf15c;</span><span class="admin-nav-text">Reports</span></a></li>
+            </ul>
+          </div>
+          <div class="admin-nav-group">
+            <p class="admin-nav-label">Analytics</p>
+            <ul role="list">
+              <li><a href="#analytics" class="admin-nav-link" data-admin-route="analytics" aria-label="Analytics"><span class="admin-icon" aria-hidden="true">&#xf080;</span><span class="admin-nav-text">Analytics</span></a></li>
+              <li><a href="#revenue" class="admin-nav-link" data-admin-route="revenue" aria-label="Revenue Overview"><span class="admin-icon" aria-hidden="true">&#xf201;</span><span class="admin-nav-text">Revenue Overview</span></a></li>
+            </ul>
+          </div>
+          <div class="admin-nav-group">
+            <p class="admin-nav-label">Communication</p>
+            <ul role="list">
+              <li><a href="#chat" class="admin-nav-link" data-admin-route="chat" aria-label="Messages &amp; Chats"><span class="admin-icon" aria-hidden="true">&#xf086;</span><span class="admin-nav-text">Messages &amp; Chats</span></a></li>
+              <li><a href="#notifications" class="admin-nav-link" data-admin-route="notifications" aria-label="Notifications"><span class="admin-icon" aria-hidden="true">&#xf0f3;</span><span class="admin-nav-text">Notifications</span></a></li>
+            </ul>
+          </div>
+          <div class="admin-nav-group">
+            <p class="admin-nav-label">System</p>
+            <ul role="list">
+              <li><a href="#settings" class="admin-nav-link" data-admin-route="settings" aria-label="Settings"><span class="admin-icon" aria-hidden="true">&#xf013;</span><span class="admin-nav-text">Settings</span></a></li>
+              <li><a href="#profile" class="admin-nav-link" data-admin-route="profile" aria-label="Admin Profile"><span class="admin-icon" aria-hidden="true">&#xf2bd;</span><span class="admin-nav-text">Admin Profile</span></a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <a class="admin-nav-link" href="../index.html" aria-label="Back to Website"><span class="admin-icon" aria-hidden="true">&#xf35d;</span><span class="admin-nav-text">Back to Website</span></a>
+          <a class="admin-nav-link" href="login.html" aria-label="Logout from demo"><span class="admin-icon" aria-hidden="true">&#xf2f5;</span><span class="admin-nav-text">Logout</span></a>
+        </div>
+      </div>
+    </aside>
+    <p class="admin-nav-tooltip" data-admin-nav-tooltip aria-hidden="true" hidden></p>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div class="admin-top-title">
+          <button class="admin-icon-button" type="button" aria-label="Collapse navigation" title="Collapse navigation" data-admin-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="true"><span class="admin-icon" aria-hidden="true">&#xf0c9;</span></button>
+          <h1 data-admin-title>Dashboard Overview</h1>
+        </div>
+        <button class="admin-search-trigger" type="button" data-admin-search-open aria-haspopup="dialog" aria-label="Search workspace">
+          <span class="admin-icon" aria-hidden="true">&#xf002;</span><span>Search workspace</span><kbd>Ctrl K</kbd>
+        </button>
+        <div class="admin-top-actions">
+          <details class="admin-top-disclosure" data-admin-notice-menu>
+            <summary class="admin-icon-button" aria-label="Notifications" title="Notifications"><span class="admin-icon" aria-hidden="true">&#xf0f3;</span><span class="admin-counter" data-admin-notice-count hidden></span></summary>
+            <div class="admin-top-popover">
+              <div class="admin-panel-heading"><h2>Notifications</h2><button class="admin-text-button" type="button" data-admin-read-all>Mark all as read</button></div>
+              <div class="admin-notice-list" data-admin-notice-preview></div>
+              <a href="#notifications" class="admin-text-link" data-admin-route="notifications" >View all notifications</a>
+            </div>
+          </details>
+          <a href="#chat" class="admin-icon-button" data-admin-route="chat" aria-label="Messages and chats" title="Messages and chats"><span class="admin-icon" aria-hidden="true">&#xf086;</span><span class="admin-counter" data-admin-chat-count hidden></span></a>
+          <div class="admin-top-preferences" data-dashboard-preferences></div>
+          <details class="admin-top-disclosure" data-admin-profile-menu>
+            <summary class="admin-icon-button admin-profile-trigger" aria-label="Admin account" title="Admin account"><span class="admin-avatar" aria-hidden="true">AD</span></summary>
+            <div class="admin-top-popover admin-profile-menu">
+              <p><strong data-admin-operator>Administrator</strong><span>Demo administrator</span></p>
+              <a href="#profile" data-admin-route="profile" >My Profile</a><a href="#settings" data-admin-route="settings" >Settings</a>
+              <a href="../index.html">Back to Website</a><a href="login.html">Logout</a>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <main class="admin-main" id="main-content" tabindex="-1">
+        <noscript><p class="admin-surface">Enable JavaScript to open the dashboard demo.</p></noscript>
+
+        <section class="admin-view" data-admin-view="overview" aria-labelledby="admin-welcome">
+          <div class="admin-welcome">
+            <div>
+              <p class="admin-demo-badge">Synthetic demo</p>
+              <h2 id="admin-welcome" tabindex="-1"><span data-admin-greeting>Welcome</span>, <span data-admin-operator>Administrator</span></h2>
+              <p>Here’s an overview of your laboratory operations and recent activity.</p>
+            </div>
+            <div class="admin-welcome-actions">
+              <time data-admin-today></time>
+              <div class="admin-actions"><label class="admin-range"><span>Date range</span><select class="form-control" aria-label="Analytics date range" data-admin-range></select></label><button class="btn btn-primary" type="button" data-admin-export-overview><span class="admin-icon" aria-hidden="true">&#xf019;</span> Export Overview</button></div>
+            </div>
+          </div>
+          <div class="admin-kpi-grid" data-admin-kpis aria-label="Key performance indicators"></div>
+          <div class="admin-block">
+            <div class="admin-panel-heading"><h2>Laboratory Analytics</h2><a href="#analytics" class="admin-text-link" data-admin-route="analytics" >Open Analytics</a></div>
+            <div data-admin-chart-mount="overview"></div>
+          </div>
+          <div class="admin-overview-bottom">
+            <section class="admin-surface"><div class="admin-panel-heading"><h2>Recent Appointments</h2><a href="#appointments" class="admin-text-link" data-admin-route="appointments" >View appointments</a></div><div data-admin-recent-appointments></div></section>
+            <section class="admin-surface"><div class="admin-panel-heading"><h2>Recent Activity</h2><a href="#notifications" class="admin-text-link" data-admin-route="notifications" >View activity</a></div><div data-admin-activity-preview></div></section>
+          </div>
+        </section>
+
+      <section class="admin-view" data-admin-view="appointments" aria-labelledby="admin-appointments-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-appointments-title" tabindex="-1">Appointment Management</h2><p>Review and update synthetic bookings for clinic and home visits.</p></div>
+        <div data-admin-table="appointments"></div>
+      </section>
+      <section class="admin-view" data-admin-view="patients" aria-labelledby="admin-patients-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-patients-title" tabindex="-1">Patient Directory</h2><p>Browse fictional profiles, visit summaries, and appointment history.</p></div>
+        <div data-admin-table="patients"></div>
+      </section>
+      <section class="admin-view" data-admin-view="tests" aria-labelledby="admin-tests-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-tests-title" tabindex="-1">Laboratory Workflow</h2><p>Track demo orders through five laboratory stages. Use each order’s details to move it between stages.</p></div>
+        <div data-admin-workflow></div>
+      </section>
+      <section class="admin-view" data-admin-view="packages" aria-labelledby="admin-packages-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-packages-title" tabindex="-1">Health Package Management</h2><p>Track the sample catalogue, package availability, and bookings.</p></div>
+        <div class="admin-summary-grid" data-admin-package-summary></div>
+        <div data-admin-table="packages"></div>
+      </section>
+      <section class="admin-view" data-admin-view="collections" aria-labelledby="admin-collections-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-collections-title" tabindex="-1">Home Collection Scheduling</h2><p>Review sample outreach requests and update the schedule by area, date, and status.</p></div>
+        <div class="admin-summary-grid" data-admin-collection-summary></div>
+        <div data-admin-collections></div>
+      </section>
+      <section class="admin-view" data-admin-view="reports" aria-labelledby="admin-reports-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-reports-title" tabindex="-1">Report Monitoring</h2><p>Review synthetic report metadata and track processing through release.</p></div>
+        <div data-admin-table="reports"></div>
+      </section>
+      <section class="admin-view" data-admin-view="analytics" aria-labelledby="admin-analytics-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-analytics-title" tabindex="-1">Analytics Studio</h2><p>Explore appointment trends, test categories, revenue, reporting, home collection, and patient activity.</p></div>
+        <div class="admin-actions"><label class="admin-range"><span>Date range</span><select class="form-control" aria-label="Analytics date range" data-admin-range></select></label></div>
+        <div data-admin-chart-mount="analytics"></div>
+      </section>
+      <section class="admin-view" data-admin-view="revenue" aria-labelledby="admin-revenue-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-revenue-title" tabindex="-1">Revenue Overview</h2><p>Review illustrative receipts in INR for completed demo appointments.</p></div>
+        <div class="admin-actions"><label class="admin-range"><span>Date range</span><select class="form-control" aria-label="Analytics date range" data-admin-range></select></label></div>
+        <div class="admin-summary-grid" data-admin-revenue-summary></div>
+        <div data-admin-chart-mount="revenue"></div>
+      </section>
+
+      <section class="admin-view" data-admin-view="chat" aria-labelledby="admin-chat-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-chat-title" tabindex="-1">Communication Center</h2><p>Review synthetic conversations and try local messaging with sample contacts.</p></div>
+        <div class="admin-chat" data-admin-chat>
+          <div class="admin-chat-list">
+            <h3>Conversations</h3>
+            <label class="form-field"><span>Search conversations</span><input class="form-control" type="search" data-admin-chat-search placeholder="Name or reference"></label>
+            <label class="form-field"><span>Chat filter</span><select class="form-control" data-admin-chat-filter>
+              <option value="">All Chats</option><option value="unread">Unread</option><option value="Patient Support">Patient Support</option><option value="Laboratory Team">Laboratory Team</option>
+            </select></label>
+            <div class="admin-conversation-list" data-admin-conversations></div>
+          </div>
+          <div class="admin-chat-center">
+            <div class="admin-chat-header">
+              <button class="btn btn-outline btn-sm admin-chat-back" type="button" data-admin-chat-back>Back to chats</button>
+              <div data-admin-chat-person></div>
+              <button class="btn btn-outline btn-sm admin-chat-details-button" type="button" data-admin-chat-details>Details</button>
+            </div>
+            <div class="admin-chat-log" role="log" aria-label="Conversation history" tabindex="0" data-admin-chat-log></div>
+            <p class="admin-chat-status" role="status" data-admin-chat-status></p>
+            <form class="admin-chat-compose" data-admin-chat-compose method="post" novalidate autocomplete="off">
+              <div class="admin-compose-tools">
+                <button class="admin-icon-button" type="button" aria-label="Attach a demo file" title="Attach a demo file" data-admin-chat-attachment aria-pressed="false"><span class="admin-icon" aria-hidden="true">&#xf0c6;</span></button>
+                <details class="admin-emoji-menu">
+                  <summary class="admin-icon-button" aria-label="Insert an emoji" title="Insert an emoji"><span class="admin-icon" aria-hidden="true">&#xf118;</span></summary>
+                  <div><button type="button" data-admin-emoji="🙂" aria-label="Smiling face">🙂</button><button type="button" data-admin-emoji="👍" aria-label="Thumbs up">👍</button><button type="button" data-admin-emoji="✅" aria-label="Check mark">✅</button></div>
+                </details>
+                <span class="admin-attachment-label" data-admin-attachment-label hidden>Sample note attached</span>
+              </div>
+              <div class="admin-compose-row"><label class="form-field"><span class="visually-hidden">Sample message</span><input class="form-control" data-admin-message maxlength="400" placeholder="Write a sample message"></label><button class="btn btn-primary" type="submit" disabled>Send <span class="admin-icon" aria-hidden="true">&#xf1d8;</span></button></div>
+            </form>
+          </div>
+          <div class="admin-chat-info" data-admin-chat-info></div>
+        </div>
+      </section>
+
+      <section class="admin-view" data-admin-view="notifications" aria-labelledby="admin-notifications-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-notifications-title" tabindex="-1">Notifications &amp; Recent Activity</h2><p>Follow synthetic updates and review the actions taken in this demo session.</p></div>
+        <div class="admin-activity-layout">
+          <section class="admin-surface">
+            <div class="admin-panel-heading"><h3>Notifications</h3><button class="btn btn-outline btn-sm" type="button" data-admin-read-all>Mark all as read</button></div>
+            <div class="admin-actions admin-notice-filter"><label class="form-field"><span>Read state</span><select class="form-control" data-admin-notice-filter><option value="">All</option><option value="unread">Unread</option><option value="read">Read</option></select></label>
+              <label class="form-field"><span>Category</span><select class="form-control" data-admin-notice-type></select></label></div>
+            <div class="admin-notice-list" data-admin-notices></div>
+          </section>
+          <section class="admin-surface"><h3>Recent Activity</h3><div data-admin-timeline></div></section>
+        </div>
+      </section>
+
+      <section class="admin-view" data-admin-view="settings" aria-labelledby="admin-settings-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-settings-title" tabindex="-1">Admin Settings</h2><p>Manage the workspace display and the types of demo alerts shown in the inbox.</p></div>
+        <form class="admin-settings" data-admin-settings method="post">
+          <section class="admin-surface"><h3>Appearance</h3>
+            <div class="form-field"><label for="admin-theme">Theme</label><select class="form-control" id="admin-theme"><option value="light">Light mode</option><option value="dark">Dark mode</option></select></div>
+            <div class="form-field"><label for="admin-direction">Layout direction</label><select class="form-control" id="admin-direction"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></div>
+          </section>
+          <section class="admin-surface"><h3>Dashboard Display</h3>
+            <div class="form-field"><label for="admin-default-range">Default date range</label><select class="form-control" id="admin-default-range"></select></div>
+            <label class="admin-check"><input type="checkbox" id="admin-show-grid"> Show chart grid lines</label>
+            <label class="admin-check"><input type="checkbox" id="admin-default-collapse"> Start with the desktop sidebar collapsed</label>
+          </section>
+          <section class="admin-surface"><h3>Notification Preferences</h3>
+            <label class="admin-check"><input type="checkbox" id="admin-notify-appointments"> Appointment notifications</label>
+            <label class="admin-check"><input type="checkbox" id="admin-notify-reports"> Report notifications</label>
+            <label class="admin-check"><input type="checkbox" id="admin-notify-chat"> Chat notifications</label>
+          </section>
+          <div class="admin-actions"><button class="btn btn-primary" type="submit" disabled>Save Preferences</button><p role="status" data-admin-settings-status></p></div>
+        </form>
+      </section>
+
+      <section class="admin-view" data-admin-view="profile" aria-labelledby="admin-profile-title" hidden>
+        <div class="admin-view-intro"><h2 id="admin-profile-title" tabindex="-1">Admin Profile</h2><p>Manage the display name used in this demo workspace.</p></div>
+        <form class="admin-surface admin-profile-form" data-admin-profile method="post" autocomplete="off">
+          <div class="admin-profile-heading"><span class="admin-avatar" aria-hidden="true">AD</span><div><h3>Demo Administrator</h3><p>Laboratory management</p></div></div>
+          <label class="form-field"><span>Display name</span><input class="form-control" data-admin-profile-name maxlength="60" required></label>
+          <dl class="admin-facts"><div><dt>Email placeholder</dt><dd><bdi>admin@example.test</bdi></dd></div><div><dt>Workspace</dt><dd>Frontend demo</dd></div></dl>
+          <div class="admin-actions"><button class="btn btn-primary" type="submit" disabled>Update Display Name</button><p role="status" data-admin-profile-status></p></div>
+        </form>
+      </section>
+      </main>
+    </div>
+
+    <dialog class="admin-dialog" data-admin-search aria-labelledby="admin-search-title">
+      <div class="admin-dialog-header"><h2 id="admin-search-title">Search Workspace</h2><form method="dialog"><button class="admin-icon-button" type="button" aria-label="Close search" title="Close search" data-admin-dialog-close><span class="admin-icon" aria-hidden="true">&#xf00d;</span></button></form></div>
+      <div class="admin-dialog-content">
+        <label class="form-field"><span>Find a view or demo record</span><input class="form-control" type="search" data-admin-global-query placeholder="Try Appointments or AP-1001" autofocus></label>
+        <div class="admin-global-results" data-admin-global-results></div>
+      </div>
+    </dialog>
+    <dialog class="admin-dialog admin-detail-dialog" data-admin-detail aria-labelledby="admin-detail-title">
+      <div class="admin-dialog-header"><h2 id="admin-detail-title">Details</h2><form method="dialog"><button class="admin-icon-button" type="button" aria-label="Close details" title="Close details" data-admin-dialog-close><span class="admin-icon" aria-hidden="true">&#xf00d;</span></button></form></div>
+      <div class="admin-dialog-content" data-admin-detail-body></div>
+    </dialog>
+    <p class="admin-toast" role="status" data-admin-toast></p>
+  </div>
+</body>
+</html>

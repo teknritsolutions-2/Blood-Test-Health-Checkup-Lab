@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Login | Vitala Lab</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+</head>
+<body class="site-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header></header>
+  <main id="main-content" tabindex="-1">
+    <section class="page-intro">
+      <div class="container stack">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="../index.html">Home</a></li>
+            <li aria-current="page">Patient Login</li>
+          </ol>
+        </nav>
+        <h1>Patient Login</h1>
+        <p class="section-description">Preview the patient sign-in form.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container-narrow auth-panel">
+        <form class="card form" data-preview-form="Sign-in preview complete. No account was accessed.">
+          <div class="form-field"><label for="login-email">Email address</label><input class="form-control" id="login-email" type="email" dir="ltr" autocomplete="username" required></div>
+          <div class="form-field"><label for="login-password">Password</label><input class="form-control" id="login-password" type="password" dir="ltr" autocomplete="current-password" required></div>
+          <button class="btn btn-primary" type="submit">Preview Sign In</button>
+          <p class="form-status" role="status"></p>
+          <p class="form-hint">New to Vitala Lab? <a href="register.html">Create a patient account</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="stackly-footer" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* Theme overrides are shared by the public site and the dashboards. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-primary: #49c5c8;
+  --color-primary-dark: #80dadd;
+  --color-secondary: #26435a;
+  --color-accent: #49c5c8;
+  --color-background: #0b1726;
+  --color-background-soft: #112235;
+  --color-surface: #172b40;
+  --color-surface-alt: #1b3b49;
+  --color-heading: #f1f7fa;
+  --color-text: #cbd5e1;
+  --color-muted: #b1c2d3;
+  --color-border: #33516b;
+  --color-control-border: #668399;
+  --color-success: #8be2b8;
+  --color-warning: #ffd28b;
+  --color-danger: #ff9eae;
+  --color-success-surface: #194236;
+  --color-warning-surface: #493618;
+  --color-danger-surface: #4b2434;
+  --color-on-primary: #0b1726;
+  --color-on-secondary: #f1f7fa;
+  --color-focus: #80dadd;
+  --color-hero-wash: #14313e;
+  --shadow-sm: 0 4px 14px rgb(0 0 0 / .13);
+  --shadow-panel: 0 12px 30px rgb(0 0 0 / .25);
+}
+
+/* Change the utility glyph from a crescent to a sun in dark mode. */
+:root[data-theme="dark"] .icon--theme::before { inset: .25rem; }
+:root[data-theme="dark"] .icon--theme::after {
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: 0;
+  background:
+    linear-gradient(currentColor, currentColor) center top / 1.5px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center bottom / 1.5px 3px no-repeat,
+    linear-gradient(currentColor, currentColor) left center / 3px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) right center / 3px 1.5px no-repeat;
+  box-shadow: none;
+}
+
+/* Home Page 1 */
+:root[data-theme="dark"] .home1 {
+  --home1-night: #11283e;
+  --home1-night-deep: #0a1b2c;
+  --home1-night-border: #54758d;
+  --home1-float-shadow: 0 12px 38px rgb(0 0 0 / .27);
+}
+
+/* Stackly premium footer */
+:root[data-theme="dark"] .stackly-footer {
+  --stackly-footer-background: #0d2033;
+  --stackly-footer-surface: #152d44;
+  --stackly-footer-field: #0b2134;
+  --stackly-footer-divider: rgb(211 230 244 / .17);
+  --stackly-footer-control-border: #7897ad;
+}
+
+/* Home Page 2 */
+:root[data-theme="dark"] .home2 {
+  --home2-paper: var(--color-background-soft);
+  --home2-night: #102339;
+  --home2-night-deep: #0a1a2a;
+  --home2-night-border: #67859a;
+}
+
+/* About Us */
+:root[data-theme="dark"] .about-page {
+  --about-paper: var(--color-background-soft);
+  --about-night: #101f33;
+  --about-night-border: #6d899b;
+  --about-panel-shadow: 0 16px 48px rgb(0 0 0 / .24);
+}
+
+/* Tests & Packages */
+:root[data-theme="dark"] .tests-page {
+  --tests-night: #11263b;
+  --tests-night-deep: #0b1d2f;
+  --tests-night-border: #6d899e;
+  --tests-search-shadow: 0 14px 40px rgb(0 0 0 / .24);
+}
+
+/* Reports */
+:root[data-theme="dark"] .reports-page {
+  --reports-night: #11263b;
+  --reports-night-deep: #0b1d2f;
+  --reports-night-line: #6d899e;
+  --reports-paper: #13263a;
+}
+
+/* Home Collection */
+:root[data-theme="dark"] .homecollection-page {
+  --homecollection-navy: #11263b;
+  --homecollection-deep: #0a1b2d;
+  --homecollection-navy-border: #6d899e;
+  --homecollection-form-focus: #80dadd;
+}
+
+/* Contact Us */
+:root[data-theme="dark"] .contact-page {
+  --contact-night: #11263b;
+  --contact-deep: #0a1c2d;
+  --contact-night-panel: #172b40;
+  --contact-night-border: #6b8ba2;
+  --contact-map-line: #3e687c;
+  --contact-map-block: #173442;
+}
+
+/* Laboratory admin workspace */
+:root[data-theme="dark"] .admin-page {
+  --admin-night: #0d2033;
+  --admin-night-border: #345168;
+  --admin-night-active: #1a3f50;
+  --admin-chart-teal: #51c6c8;
+  --admin-chart-blue: #85afe0;
+  --admin-chart-violet: #bb9be3;
+  --admin-chart-gold: #e6b071;
+  --admin-chart-rose: #e79cb1;
+  --admin-chart-slate: #95b5c4;
+  --admin-chart-grid: #304b61;
+  --admin-workspace-bg: #0b1726;
+  --admin-welcome-bg: #153245;
+}
+
+/* Patient portal */
+:root[data-theme="dark"] .patient-page {
+  --patient-shell-bg: #0b1726;
+  --patient-hero-bg: #163743;
+  --patient-hero-ink: #f1f7fa;
+  --patient-hero-text: #cbd5e1;
+  --patient-chart-teal: #54c9ca;
+  --patient-chart-blue: #87b7ed;
+  --patient-chart-violet: #be9dec;
+  --patient-chart-gold: #f0c17a;
+  --patient-chart-fill: rgb(84 201 202 / .18);
+  --patient-chart-blue-fill: rgb(135 183 237 / .18);
+  --patient-blue-bg: #223f59;
+  --patient-blue-ink: #b6d5fd;
+  --patient-sand-bg: #493827;
+  --patient-sand-ink: #f2cd95;
+  --patient-violet-bg: #3a3157;
+  --patient-violet-ink: #d8c6fa;
+}
+:root[data-theme="dark"] .patient-sidebar { background: #102238; }
+:root[data-theme="dark"] .patient-moon { display: none; }
+:root[data-theme="dark"] .patient-sun { display: inline-block; }
+:root[data-theme="dark"] .patient-hero-media img { filter: brightness(.74) saturate(.78); }
+

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try Vitala Lab's demo report tracker, follow the laboratory reporting journey, and preview a sample digital report.">
+  <title>Lab Reports &amp; Tracking | Vitala Lab</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+</head>
+<body class="site-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header></header>
+
+  <main class="reports-page" id="main-content" tabindex="-1" data-reports-page>
+    <section class="reports-hero" aria-labelledby="reports-title">
+      <div class="container reports-hero-layout">
+        <div class="reports-heading reports-hero-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumbs">
+              <li><a href="../index.html">Home</a></li>
+              <li aria-current="page">Reports</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">YOUR REPORTS, SIMPLIFIED</p>
+          <h1 id="reports-title">Your Health Information, <span>Within Reach.</span></h1>
+          <p class="reports-description">Track the progress of your laboratory tests, understand the reporting journey, and access your digital reports through a convenient patient experience.</p>
+          <div class="reports-actions">
+            <a class="btn btn-primary btn-lg" href="#track-report">Track My Report <span class="icon icon--arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline btn-lg" href="login.html">Patient Login</a>
+          </div>
+        </div>
+        <div class="reports-hero-visual">
+          <img src="../assests/images/reports-hero.webp" srcset="../assests/images/reports-hero-small.webp 640w, ../assests/images/reports-hero.webp 1152w"
+            sizes="(min-width: 60rem) 44vw, 94vw" width="1152" height="864" fetchpriority="high" alt="Laboratory specialist reviewing information on a monitor">
+          <div class="reports-hero-status">
+            <span class="reports-hero-status-icon" aria-hidden="true"><span class="reports-icon">&#xf46c;</span></span>
+            <div class="reports-hero-status-copy">
+              <p class="reports-preview-label">Demo preview</p>
+              <p class="reports-status-title">Report Status</p>
+              <p><strong>Processing</strong></p>
+            </div>
+            <p class="reports-hero-status-note">Your sample is being analyzed.</p>
+            <span class="reports-hero-progress" aria-hidden="true"><span></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports-tracking" id="track-report" tabindex="-1" aria-labelledby="reports-track-title">
+      <div class="container reports-section-content">
+        <div class="reports-heading">
+          <p class="eyebrow">REPORT STATUS TRACKING</p>
+          <h2 id="reports-track-title">Check the Progress of Your Test.</h2>
+          <p class="reports-description">Use the report tracking interface to explore the status of a laboratory report.</p>
+        </div>
+        <div class="reports-tracker">
+          <form class="reports-lookup" data-reports-lookup aria-labelledby="reports-lookup-title" autocomplete="off" method="post" novalidate>
+            <div class="reports-lookup-heading">
+              <h3 id="reports-lookup-title">Find a Demo Report</h3>
+              <p class="reports-note">Choose a record to fill the fields, or use <bdi>demo@example.test</bdi> or <bdi>+1 202-555-0145</bdi>. Use only fictional information.</p>
+            </div>
+            <div class="form-field reports-demo-select">
+              <label for="reports-demo">Demo record</label>
+              <select class="form-control" id="reports-demo" data-reports-demo>
+                <option value="">Choose a demo record</option>
+                <option value="DEMO-1001">DEMO-1001 · Testing in Progress</option>
+                <option value="DEMO-1002">DEMO-1002 · Report Ready</option>
+                <option value="DEMO-1003">DEMO-1003 · Sample Collected</option>
+                <option value="DEMO-1004">DEMO-1004 · In Laboratory</option>
+                <option value="DEMO-1005">DEMO-1005 · Appointment Confirmed</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="reports-reference">Report / Booking Reference ID</label>
+              <input class="form-control" id="reports-reference" type="text" dir="ltr" placeholder="DEMO-1001" maxlength="32"
+                spellcheck="false" autocapitalize="characters" aria-describedby="reports-reference-error" required>
+              <p class="reports-error" id="reports-reference-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="reports-contact">Registered Mobile Number or Email</label>
+              <input class="form-control" id="reports-contact" type="text" dir="ltr" placeholder="demo@example.test" maxlength="254"
+                spellcheck="false" autocapitalize="none" aria-describedby="reports-contact-error" required>
+              <p class="reports-error" id="reports-contact-error" hidden></p>
+            </div>
+            <div class="reports-actions">
+              <button class="btn btn-primary btn-lg" type="submit" disabled>Track Report <span class="icon icon--arrow" aria-hidden="true"></span></button>
+              <button class="btn btn-outline btn-lg" type="reset">Clear Search</button>
+            </div>
+            <p class="reports-note">The demo searches fictional records in your browser. Live tracking requires verified access.</p>
+            <noscript><p class="reports-note">Enable JavaScript to try the tracker.</p></noscript>
+          </form>
+
+          <div class="reports-result">
+            <div class="reports-result-heading">
+              <span class="reports-result-icon reports-icon" aria-hidden="true">&#xf080;</span>
+              <h3>Report Status</h3>
+            </div>
+            <p class="reports-announcement" role="status">
+              <span class="reports-spinner" data-reports-spinner aria-hidden="true" hidden></span>
+              <span data-reports-message>Choose a demo record and select Track Report to see its progress.</span>
+            </p>
+            <div class="reports-result-content" data-reports-output>
+              <dl class="reports-result-facts" data-reports-facts hidden>
+                <div><dt>Demo Reference ID</dt><dd><bdi data-reports-value="reference"></bdi></dd></div>
+                <div><dt>Test Category</dt><dd data-reports-value="category"></dd></div>
+                <div><dt>Collection Date</dt><dd><bdi data-reports-value="collected"></bdi></dd></div>
+                <div><dt>Current Status</dt><dd><span class="reports-status-badge" data-reports-value="status"></span></dd></div>
+                <div><dt>Last Updated</dt><dd><bdi data-reports-value="updated"></bdi></dd></div>
+              </dl>
+              <div class="reports-progress">
+                <h4 id="reports-progress-title">Progress Timeline</h4>
+                <ol class="reports-progress-list" aria-labelledby="reports-progress-title" data-reports-progress>
+                  <li><span aria-hidden="true"></span><span>Appointment Confirmed</span></li>
+                  <li><span aria-hidden="true"></span><span>Sample Collected</span></li>
+                  <li><span aria-hidden="true"></span><span>In Laboratory</span></li>
+                  <li><span aria-hidden="true"></span><span>Testing in Progress</span></li>
+                  <li><span aria-hidden="true"></span><span>Report Ready</span></li>
+                </ol>
+              </div>
+              <div class="reports-next" data-reports-next hidden>
+                <h4>Next Step</h4>
+                <p data-reports-value="next"></p>
+                <a href="#sample-report" data-reports-ready-link hidden>Explore the Sample Report</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports-journey" aria-labelledby="reports-journey-title">
+      <div class="container reports-section-content">
+        <div class="reports-heading">
+          <p class="eyebrow">UNDERSTANDING YOUR REPORT</p>
+          <h2 id="reports-journey-title">From Sample Collection to Digital Results.</h2>
+          <p class="reports-description">Follow the typical stages involved in processing and preparing laboratory reports.</p>
+        </div>
+        <ol class="reports-journey-list">
+          <li>
+            <div class="reports-journey-marker" aria-hidden="true"><span>01</span><span class="reports-icon">&#xf492;</span></div>
+            <h3>Sample Collected</h3>
+            <p>A collection professional takes and labels your sample.</p>
+          </li>
+          <li>
+            <div class="reports-journey-marker" aria-hidden="true"><span>02</span><span class="reports-icon">&#xf0f8;</span></div>
+            <h3>Received at Laboratory</h3>
+            <p>The lab registers the sample and checks it before testing.</p>
+          </li>
+          <li>
+            <div class="reports-journey-marker" aria-hidden="true"><span>03</span><span class="reports-icon">&#xf610;</span></div>
+            <h3>Testing in Progress</h3>
+            <p>The team analyzes the sample using methods for the requested tests.</p>
+          </li>
+          <li>
+            <div class="reports-journey-marker" aria-hidden="true"><span>04</span><span class="reports-icon">&#xf46c;</span></div>
+            <h3>Quality Review</h3>
+            <p>The lab reviews findings before releasing the report.</p>
+          </li>
+          <li>
+            <div class="reports-journey-marker" aria-hidden="true"><span>05</span><span class="reports-icon">&#xf15c;</span></div>
+            <h3>Report Available</h3>
+            <p>Authorized patients can access a released report through their account.</p>
+          </li>
+        </ol>
+        <p class="reports-journey-note reports-note">Stages and turnaround times vary by test and laboratory workflow.</p>
+      </div>
+    </section>
+
+    <section class="reports-preview" id="sample-report" tabindex="-1" aria-labelledby="reports-preview-title">
+      <div class="container reports-preview-layout">
+        <div class="reports-heading reports-preview-heading">
+          <p class="eyebrow">YOUR DIGITAL REPORT</p>
+          <h2 id="reports-preview-title">Clear Information. Thoughtful Presentation.</h2>
+          <p class="reports-description">Explore how a digital laboratory report may organize test information, reference ranges, and important notes.</p>
+        </div>
+        <div class="reports-document-frame">
+          <div class="reports-document" data-reports-document>
+            <div class="reports-document-header">
+              <div class="reports-document-brand">
+                <img src="../assests/images/vitala-mark.png" width="48" height="48" loading="lazy" alt="">
+                <div><p>Vitala Lab</p><p>Digital Report Preview</p></div>
+              </div>
+              <p class="reports-document-label">Synthetic data</p>
+            </div>
+            <p class="reports-watermark">SAMPLE — NOT A MEDICAL REPORT.</p>
+            <dl class="reports-document-facts">
+              <div><dt>Demo Report ID</dt><dd><bdi>DEMO-1002</bdi></dd></div>
+              <div><dt>Sample Test Name</dt><dd>Demo Diagnostic Panel</dd></div>
+              <div><dt>Sample Collection Date</dt><dd><bdi>12 Oct 2026</bdi></dd></div>
+              <div><dt>Report Status</dt><dd>Report Ready</dd></div>
+            </dl>
+            <table class="reports-document-table">
+              <caption class="visually-hidden">Fictional sample test parameters</caption>
+              <thead>
+                <tr><th scope="col">Test Parameter</th><th scope="col">Example Result</th><th scope="col">Reference Range</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Illustrative marker A</th><td><bdi>12 demo units</bdi></td><td><bdi>10–20 demo units</bdi></td></tr>
+                <tr><th scope="row">Illustrative marker B</th><td><bdi>31 demo units</bdi></td><td><bdi>25–40 demo units</bdi></td></tr>
+                <tr><th scope="row">Illustrative marker C</th><td><bdi>6 demo units</bdi></td><td><bdi>5–9 demo units</bdi></td></tr>
+              </tbody>
+            </table>
+            <div class="reports-document-notes">
+              <p><strong>General Notes</strong></p>
+              <p>These fictional markers, results, and ranges illustrate the document layout only.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reports-preview-copy">
+          <ul class="reports-preview-features">
+            <li><span class="reports-icon" aria-hidden="true">&#xf03a;</span> Organized Test Information</li>
+            <li><span class="reports-icon" aria-hidden="true">&#xf06e;</span> Readable Results</li>
+            <li><span class="reports-icon" aria-hidden="true">&#xf05a;</span> Reference Information</li>
+            <li><span class="reports-icon" aria-hidden="true">&#xf15c;</span> Downloadable Document Format</li>
+          </ul>
+          <div class="reports-actions">
+            <a class="btn btn-primary btn-lg" href="../assests/reports/vitala-sample-report.pdf" target="_blank" rel="noopener" data-reports-preview>Preview Sample Report</a>
+            <a class="btn btn-outline btn-lg" href="../assests/reports/vitala-sample-report.pdf" download>Download Sample PDF <span class="reports-icon" aria-hidden="true">&#xf019;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports-access" id="download-report" tabindex="-1" aria-labelledby="reports-access-title">
+      <div class="container reports-access-layout">
+        <div class="reports-access-editorial">
+          <div class="reports-heading">
+            <p class="eyebrow">SECURE DIGITAL ACCESS</p>
+            <h2 id="reports-access-title">Access Your Reports Through Your Patient Account.</h2>
+            <p class="reports-description">Sign in to your patient portal to view available reports and manage your diagnostic information.</p>
+          </div>
+          <img src="../assests/images/reports-portal.webp" width="960" height="640" loading="lazy" decoding="async"
+            alt="Patient using a laptop at home">
+        </div>
+        <div class="reports-access-panel">
+          <span class="reports-access-lock reports-icon" aria-hidden="true">&#xf023;</span>
+          <h3>Patient Portal Preview</h3>
+          <p>The demo login and dashboard show where patients would find released reports. Live downloads require a signed-in patient account and a server-side check that the account may access the report.</p>
+          <div class="reports-actions">
+            <a class="btn btn-primary btn-lg" href="login.html">Patient Login <span class="icon icon--arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline btn-lg" href="patientdashboard.html">View Patient Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports-privacy" aria-labelledby="reports-privacy-title">
+      <div class="container reports-privacy-layout">
+        <div class="reports-heading">
+          <p class="eyebrow">YOUR INFORMATION MATTERS</p>
+          <h2 id="reports-privacy-title">Designed With Privacy in Mind.</h2>
+          <p class="reports-description">Patient information deserves careful handling, responsible access controls, and clear communication.</p>
+          <p class="reports-privacy-label">Requirements for a live patient portal</p>
+        </div>
+        <img class="reports-privacy-media" src="../assests/images/reports-privacy.webp" width="720" height="900" loading="lazy" decoding="async" alt="">
+        <ol class="reports-principles">
+          <li><span aria-hidden="true">01</span><div><h3>Account-Based Access</h3><p>Verify patient identity and authorize access to individual reports.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Responsible Data Handling</h3><p>Limit the information collected and who can access it.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Confidential Report Delivery</h3><p>Deliver private reports through authenticated patient accounts.</p></div></li>
+          <li><span aria-hidden="true">04</span><div><h3>Clear Patient Communication</h3><p>Explain when a report is available and where to get help.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reports-help" aria-labelledby="reports-help-title">
+      <div class="container reports-help-layout">
+        <div class="reports-heading">
+          <p class="eyebrow">REPORTS SUPPORT</p>
+          <h2 id="reports-help-title">Helpful Answers About Your Reports.</h2>
+          <p class="reports-description">Find help with report status, account access, and next steps.</p>
+          <a class="btn btn-outline btn-lg" href="contact.html">Contact Support <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="reports-faq">
+          <details name="reports-faq">
+            <summary><span>How can I track my laboratory report?</span></summary>
+            <p>Use <a href="#track-report">Track My Report</a> and choose a demo record to try the tracker. For an actual report, use your laboratory’s verified tracking or patient account service.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>Where can I download my report?</span></summary>
+            <p>Released reports are typically available in your laboratory’s patient portal after you sign in. This template offers a <a href="../assests/reports/vitala-sample-report.pdf" download>fictional sample PDF</a> to show the format.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>What should I do if my report is not ready?</span></summary>
+            <p>Check the status again later. Availability depends on the test and laboratory workflow. If your laboratory provided an estimated release time and it has passed, <a href="contact.html">contact the support team</a>.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>How can I access my patient dashboard?</span></summary>
+            <p>Open the <a href="patientdashboard.html">dashboard preview</a> to see where reports appear. For actual reports, sign in to the patient portal provided by your laboratory.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>Can I download previous reports?</span></summary>
+            <p>Check the report history in your patient account. Availability depends on what your laboratory keeps accessible. Ask the laboratory for help if a past report is missing.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>What if I forget my login details?</span></summary>
+            <p>Use the account recovery option offered by your laboratory or <a href="contact.html">contact support</a> for help. Keep your password private.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>How can I request assistance with a report?</span></summary>
+            <p>Visit <a href="contact.html">Contact Support</a> for help with access, availability, or a download issue. Use the laboratory’s verified channel if you need to share personal information.</p>
+          </details>
+          <details name="reports-faq">
+            <summary><span>Who can help me understand my test results?</span></summary>
+            <p>Discuss your results with the clinician who ordered the tests or another qualified healthcare professional who can interpret them in the context of your health.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="reports-final" aria-labelledby="reports-final-title">
+      <div class="container">
+        <div class="reports-final-panel">
+          <div class="reports-heading">
+            <p class="eyebrow">YOUR HEALTH INFORMATION, ORGANIZED</p>
+            <h2 id="reports-final-title">Stay Connected to Your Diagnostic Journey.</h2>
+            <p class="reports-description">Access your patient account, explore available reports, or contact our team for assistance.</p>
+            <div class="reports-actions">
+              <a class="btn btn-primary btn-lg" href="login.html">Patient Login</a>
+              <a class="btn btn-outline btn-lg" href="contact.html">Contact Support</a>
+            </div>
+          </div>
+          <ul class="reports-portal-links">
+            <li><a href="#track-report"><span class="reports-icon" aria-hidden="true">&#xf080;</span><span>Track Report</span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+            <li><a href="patientdashboard.html"><span class="reports-icon" aria-hidden="true">&#xf009;</span><span>View Patient Dashboard</span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+            <li><a href="test.html"><span class="reports-icon" aria-hidden="true">&#xf492;</span><span>Explore Tests</span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="reports-dialog" aria-labelledby="reports-dialog-title" data-reports-dialog>
+      <form class="reports-dialog-header" method="dialog">
+        <h2 id="reports-dialog-title">Sample Report</h2>
+        <button class="btn btn-outline" type="submit" autofocus>Close <span class="reports-icon" aria-hidden="true">&#xf00d;</span></button>
+      </form>
+      <div class="reports-dialog-body" data-reports-dialog-body></div>
+    </dialog>
+  </main>
+  <footer class="stackly-footer" data-site-footer></footer>
+</body>
+</html>

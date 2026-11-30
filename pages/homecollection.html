@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Vitala Lab’s home sample collection process, try the appointment request demo, and learn how to prepare for your visit.">
+  <title>Home Sample Collection | Vitala Lab</title>
+  <link rel="icon" href="../assests/images/vitala-mark.png" type="image/png">
+  <script src="../assests/js/main.js"></script>
+  <link rel="stylesheet" href="../assests/css/style.css">
+  <link rel="stylesheet" href="../assests/css/dark-mode.css">
+  <link rel="stylesheet" href="../assests/css/rtl-mode.css">
+</head>
+<body class="site-shell">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" data-site-header></header>
+  <main class="homecollection-page" id="main-content" data-homecollection-page tabindex="-1">
+    <section class="homecollection-hero" aria-labelledby="homecollection-title">
+      <div class="container homecollection-hero-layout">
+        <div class="homecollection-heading homecollection-hero-copy">
+          <nav aria-label="Breadcrumb">
+            <ol class="breadcrumbs">
+              <li><a href="../index.html">Home</a></li>
+              <li aria-current="page">Home Collection</li>
+            </ol>
+          </nav>
+          <p class="eyebrow">PROFESSIONAL DIAGNOSTICS AT YOUR DOORSTEP</p>
+          <h1 id="homecollection-title">Expert Sample Collection. <span>In the Comfort of Your Home.</span></h1>
+          <p class="homecollection-description">Experience a more convenient approach to diagnostic healthcare with scheduled home sample collection, thoughtful patient support, and easy access to digital reports.</p>
+          <div class="homecollection-actions">
+            <a class="btn btn-primary btn-lg" href="#book-home-collection">Book Home Collection <span class="icon icon--arrow" aria-hidden="true"></span></a>
+            <a class="btn btn-outline btn-lg" href="test.html">Explore Available Tests</a>
+          </div>
+          <ul class="homecollection-trust">
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf274;</span> <span>Convenient Appointment Requests</span></li>
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf492;</span> <span>Professional Sample Collection</span></li>
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf15c;</span> <span>Digital Report Access</span></li>
+          </ul>
+        </div>
+        <div class="homecollection-hero-visual">
+          <img class="homecollection-hero-photo" src="../assests/images/homecollection-hero.webp"
+            srcset="../assests/images/homecollection-hero-small.webp 600w, ../assests/images/homecollection-hero.webp 1000w"
+            sizes="(min-width: 60rem) 43vw, 94vw" width="1000" height="1250" fetchpriority="high"
+            alt="A home healthcare professional discussing a visit with a patient in her living room">
+          <div class="homecollection-hero-inset">
+            <div class="homecollection-appointment">
+              <span class="homecollection-icon" aria-hidden="true">&#xf073;</span>
+              <div><strong>Appointment Requests</strong><p>Choose your preferred date and time.</p></div>
+            </div>
+            <img src="../assests/images/homecollection-kit.webp" width="480" height="360" decoding="async"
+              alt="A closed collection case and sealed supplies prepared for a home visit">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="homecollection-booking" id="book-home-collection" tabindex="-1" aria-labelledby="homecollection-booking-title">
+      <div class="container homecollection-booking-layout">
+        <div class="homecollection-booking-sidebar">
+          <div class="homecollection-heading">
+            <p class="eyebrow">YOUR APPOINTMENT</p>
+            <h2 id="homecollection-booking-title">Schedule Your Home Collection.</h2>
+            <p class="homecollection-description">Choose your tests, select a convenient date, and provide the details needed to request a sample collection appointment.</p>
+          </div>
+          <ul class="homecollection-sidebar-list">
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf46c;</span> <span>Simple Appointment Requests</span></li>
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf15c;</span> <span>Clear Booking Details</span></li>
+            <li><span class="homecollection-icon" aria-hidden="true">&#xf274;</span> <span>Convenient Scheduling</span></li>
+          </ul>
+          <a class="homecollection-sidebar-link" href="#collection-coverage">Try the coverage checker <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        </div>
+        <form class="homecollection-form" aria-label="Home collection booking demo" data-homecollection-form method="post" autocomplete="off" novalidate>
+          <div data-homecollection-wizard hidden>
+            <div class="homecollection-form-intro">
+              <p class="homecollection-demo-label">Booking demo</p>
+              <button class="btn btn-outline homecollection-fill" type="button" data-homecollection-fill>Fill with demo details</button>
+            </div>
+            <p class="homecollection-note">Use fictional information. This demo runs in your browser and neither sends nor saves your entries.</p>
+            <p class="homecollection-note" role="status" data-homecollection-form-status></p>
+            <ol class="homecollection-progress" aria-label="Booking progress" role="list">
+              <li><span aria-hidden="true">1</span><span>Patient Details</span></li>
+              <li><span aria-hidden="true">2</span><span>Test Selection</span></li>
+              <li><span aria-hidden="true">3</span><span>Collection Address</span></li>
+              <li><span aria-hidden="true">4</span><span>Date & Time</span></li>
+              <li><span aria-hidden="true">5</span><span>Review & Submit</span></li>
+            </ol>
+            <p class="homecollection-step-caption" data-homecollection-caption></p>
+            <p class="homecollection-form-alert" data-homecollection-alert role="alert"></p>
+
+            <div class="homecollection-step" data-homecollection-step>
+              <h3 tabindex="-1">Patient Details</h3>
+              <div class="homecollection-fields">
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-name">Full Name</label>
+                <input class="form-control" id="homecollection-name" type="text" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-mobile">Mobile Number</label>
+                <input class="form-control" id="homecollection-mobile" type="tel" dir="ltr" maxlength="24" aria-describedby="homecollection-mobile-hint" required>
+                <p class="homecollection-note" id="homecollection-mobile-hint">Demo mobile <bdi>+91 00000 00000</bdi></p>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-email">Email Address</label>
+                <input class="form-control" id="homecollection-email" type="email" inputmode="email" dir="ltr" maxlength="254" aria-describedby="homecollection-email-hint" required>
+                <p class="homecollection-note" id="homecollection-email-hint">Demo email <bdi>patient@example.test</bdi></p>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-age">Patient Age</label>
+                <input class="form-control" id="homecollection-age" type="number" min="0" max="120" step="1" inputmode="numeric" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-contact">Preferred Contact Method</label>
+                <select class="form-control" id="homecollection-contact" required>
+                  <option value="">Choose a method</option><option value="mobile">Mobile</option><option value="email">Email</option>
+                </select>
+              </div>
+              </div>
+            </div>
+            <div class="homecollection-step" data-homecollection-step hidden>
+              <h3 tabindex="-1">Test Selection</h3>
+              <div class="homecollection-fields">
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-test">Select Test or Health Package</label>
+                <select class="form-control" id="homecollection-test" required>
+                  <option value="">Choose a test or package</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-patients">Number of Patients</label>
+                <input class="form-control" id="homecollection-patients" type="number" min="1" step="1" inputmode="numeric" value="1" required>
+              </div>
+                <details class="homecollection-additional homecollection-field-wide">
+                  <summary>Optional Additional Tests</summary>
+                  <div class="homecollection-test-options" data-homecollection-options></div>
+                </details>
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-instructions">Special Instructions (Optional)</label>
+                <textarea class="form-control" id="homecollection-instructions" rows="2" maxlength="240"></textarea>
+              </div>
+              </div>
+            </div>
+            <div class="homecollection-step" data-homecollection-step hidden>
+              <h3 tabindex="-1">Collection Address</h3>
+              <div class="homecollection-fields">
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-address">Address Line 1</label>
+                <input class="form-control" id="homecollection-address" type="text" maxlength="120" required>
+              </div>
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-address-extra">Address Line 2 (Optional)</label>
+                <input class="form-control" id="homecollection-address-extra" type="text" maxlength="120">
+              </div>
+              <div class="form-field">
+                <label for="homecollection-city">City</label>
+                <input class="form-control" id="homecollection-city" type="text" maxlength="70" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-state">State</label>
+                <input class="form-control" id="homecollection-state" type="text" maxlength="70" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-pin">PIN Code</label>
+                <input class="form-control" id="homecollection-pin" type="text" inputmode="numeric" dir="ltr" maxlength="6" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-landmark">Landmark (Optional)</label>
+                <input class="form-control" id="homecollection-landmark" type="text" maxlength="100">
+              </div>
+              </div>
+            </div>
+            <div class="homecollection-step" data-homecollection-step hidden>
+              <h3 tabindex="-1">Date &amp; Time</h3>
+              <p class="homecollection-note" id="homecollection-time-hint">Time windows show your preference. The laboratory would need to confirm an appointment.</p>
+              <div class="homecollection-fields">
+              <div class="form-field">
+                <label for="homecollection-date">Preferred Collection Date</label>
+                <input class="form-control" id="homecollection-date" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-time">Preferred Time Slot</label>
+                <select class="form-control" id="homecollection-time" aria-describedby="homecollection-time-hint" required>
+                  <option value="">Choose a window</option><option value="early">7:00–10:00 AM</option><option value="late">10:00 AM–1:00 PM</option><option value="afternoon">1:00–4:00 PM</option>
+                </select>
+              </div>
+              <div class="form-field homecollection-field-wide">
+                <label for="homecollection-notes">Additional Notes (Optional)</label>
+                <textarea class="form-control" id="homecollection-notes" rows="2" maxlength="240"></textarea>
+              </div>
+              </div>
+            </div>
+            <div class="homecollection-step" data-homecollection-step hidden>
+              <h3 tabindex="-1">Review &amp; Submit</h3>
+              <div class="homecollection-review">
+                <div>
+                  <div class="homecollection-review-heading"><h4>Patient and Contact</h4><button type="button" data-homecollection-edit="0" aria-label="Edit patient details">Edit</button></div>
+                  <dl><div><dt>Patient Name</dt><dd data-homecollection-review="name"></dd></div><div><dt>Contact Number</dt><dd><bdi data-homecollection-review="mobile"></bdi></dd></div></dl>
+                </div>
+                <div>
+                  <div class="homecollection-review-heading"><h4>Tests</h4><button type="button" data-homecollection-edit="1" aria-label="Edit test selection">Edit</button></div>
+                  <dl><div><dt>Selected Test or Package</dt><dd data-homecollection-review="tests"></dd></div><div><dt>Number of Patients</dt><dd data-homecollection-review="patients"></dd></div></dl>
+                </div>
+                <div>
+                  <div class="homecollection-review-heading"><h4>Address</h4><button type="button" data-homecollection-edit="2" aria-label="Edit collection address">Edit</button></div>
+                  <dl><div><dt>Collection Address</dt><dd><bdi data-homecollection-review="address"></bdi></dd></div></dl>
+                </div>
+                <div>
+                  <div class="homecollection-review-heading"><h4>Schedule</h4><button type="button" data-homecollection-edit="3" aria-label="Edit preferred date and time">Edit</button></div>
+                  <dl><div><dt>Preferred Date</dt><dd><bdi data-homecollection-review="date"></bdi></dd></div><div><dt>Preferred Time</dt><dd><bdi data-homecollection-review="time"></bdi></dd></div></dl>
+                </div>
+              </div>
+              <p class="homecollection-note" id="homecollection-privacy-notice"><strong>Demo privacy notice.</strong> The form uses fictional entries for this preview and clears them when it completes. Use your laboratory’s verified booking service for real patient details.</p>
+              <div class="homecollection-consent">
+                <label><input id="homecollection-consent" type="checkbox" aria-describedby="homecollection-privacy-notice" required> <span>I’ve read the demo privacy notice and agree to use fictional details.</span></label>
+              </div>
+            </div>
+
+            <div class="homecollection-form-actions homecollection-actions">
+              <button class="btn btn-outline btn-lg" type="button" data-homecollection-previous hidden>Previous</button>
+              <button class="btn btn-primary btn-lg" type="submit" disabled><span data-homecollection-submit-label>Next</span> <span class="icon icon--arrow" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="homecollection-complete" data-homecollection-complete hidden>
+            <span class="homecollection-icon" aria-hidden="true">&#xf00c;</span>
+            <h3 tabindex="-1">Demo Request Complete</h3>
+            <p>You finished the booking preview. No appointment was scheduled, and the form cleared your entries.</p>
+            <div class="homecollection-actions">
+              <button class="btn btn-primary btn-lg" type="button" data-homecollection-restart>Start Another Demo</button>
+              <a class="btn btn-outline btn-lg" href="contact.html">Contact Our Team</a>
+            </div>
+          </div>
+          <noscript><p class="homecollection-note">Enable JavaScript to try the booking demo.</p></noscript>
+        </form>
+      </div>
+    </section>
+
+    <section class="homecollection-journey" aria-labelledby="homecollection-journey-title">
+      <div class="container homecollection-section-content">
+        <div class="homecollection-heading">
+          <p class="eyebrow">YOUR COLLECTION JOURNEY</p>
+          <h2 id="homecollection-journey-title">Simple Steps to Convenient Diagnostics.</h2>
+          <p class="homecollection-description">From choosing a test to accessing your report, the process is designed to be clear and convenient.</p>
+        </div>
+        <ol class="homecollection-journey-list" role="list">
+          <li>
+            <div class="homecollection-journey-marker" aria-hidden="true"><span>01</span><span class="homecollection-icon" aria-hidden="true">&#xf492;</span></div>
+            <div><h3>Choose Your Test</h3><p>Browse diagnostic tests and health packages.</p></div>
+          </li>
+          <li>
+            <div class="homecollection-journey-marker" aria-hidden="true"><span>02</span><span class="homecollection-icon" aria-hidden="true">&#xf274;</span></div>
+            <div><h3>Request a Collection</h3><p>Share your preferred appointment date and location.</p></div>
+          </li>
+          <li>
+            <div class="homecollection-journey-marker" aria-hidden="true"><span>03</span><span class="homecollection-icon" aria-hidden="true">&#xf0fa;</span></div>
+            <div><h3>Complete Sample Collection</h3><p>Follow the confirmed appointment details and preparation instructions.</p></div>
+          </li>
+          <li>
+            <div class="homecollection-journey-marker" aria-hidden="true"><span>04</span><span class="homecollection-icon" aria-hidden="true">&#xf15c;</span></div>
+            <div><h3>Access Your Report</h3><p>View your report securely once it becomes available.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="homecollection-benefits" aria-labelledby="homecollection-benefits-title">
+      <div class="container homecollection-section-content">
+        <div class="homecollection-heading">
+          <p class="eyebrow">WHY HOME COLLECTION</p>
+          <h2 id="homecollection-benefits-title">Healthcare Convenience, Thoughtfully Delivered.</h2>
+        </div>
+        <div class="homecollection-benefits-layout">
+          <div class="homecollection-feature">
+            <div class="homecollection-feature-top"><span aria-hidden="true">01</span><span class="homecollection-icon" aria-hidden="true">&#xf015;</span></div>
+            <div><h3>Comfort of Home</h3><p>Arrange sample collection without needing to travel to a laboratory.</p></div>
+          </div>
+          <ol class="homecollection-benefit-list" start="2" role="list">
+            <li><span class="homecollection-benefit-number" aria-hidden="true">02</span><div><h3>Flexible Appointment Requests</h3><p>Choose a preferred collection date and time.</p></div><span class="homecollection-icon" aria-hidden="true">&#xf073;</span></li>
+            <li><span class="homecollection-benefit-number" aria-hidden="true">03</span><div><h3>Patient-Focused Assistance</h3><p>Access clear information and support throughout the booking process.</p></div><span class="homecollection-icon" aria-hidden="true">&#xf590;</span></li>
+            <li><span class="homecollection-benefit-number" aria-hidden="true">04</span><div><h3>Digital Convenience</h3><p>View report status and access available digital reports through the patient portal.</p></div><span class="homecollection-icon" aria-hidden="true">&#xf15c;</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="homecollection-preparation" aria-labelledby="homecollection-preparation-title">
+      <div class="container homecollection-preparation-layout">
+        <img src="../assests/images/homecollection-prep.webp" width="720" height="900" alt="A home-visit healthcare professional placing sealed supplies on a table" loading="lazy" decoding="async">
+        <div class="homecollection-heading">
+          <p class="eyebrow">BEFORE YOUR APPOINTMENT</p>
+          <h2 id="homecollection-preparation-title">A Little Preparation Makes the Process Easier.</h2>
+          <p class="homecollection-description">Follow the guidance from your laboratory or clinician for your specific test.</p>
+        </div>
+        <ol class="homecollection-preparation-list" role="list">
+          <li><span aria-hidden="true">01</span><div><h3>Confirm Your Test Requirements</h3><p>Check the preparation instructions provided for your selected test.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Follow Fasting Instructions When Required</h3><p>Some tests may require fasting, while others do not. Follow the instructions provided by your laboratory or clinician.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h3>Keep Relevant Information Ready</h3><p>Have the appointment details and any requested documentation available.</p></div></li>
+          <li><span aria-hidden="true">04</span><div><h3>Share Important Questions</h3><p>Contact the laboratory if you are unsure about preparation or collection instructions.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="homecollection-coverage" id="collection-coverage" tabindex="-1" aria-labelledby="homecollection-coverage-title">
+      <div class="container homecollection-coverage-layout">
+        <div class="homecollection-heading">
+          <p class="eyebrow">WHERE WE COLLECT</p>
+          <h2 id="homecollection-coverage-title">Discover Home Collection Availability.</h2>
+          <p class="homecollection-description">Check whether home sample collection is offered in your area before requesting an appointment.</p>
+          <a class="homecollection-sidebar-link" href="contact.html">Contact our team for current coverage <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        </div>
+        <form class="homecollection-coverage-form" method="post" autocomplete="off" novalidate data-homecollection-coverage aria-labelledby="homecollection-coverage-form-title">
+          <div class="homecollection-heading">
+            <p class="homecollection-demo-label">Demo coverage</p>
+            <h3 id="homecollection-coverage-form-title">Check a Location</h3>
+            <p class="homecollection-note">Try Chennai with PIN code <bdi>600001</bdi>. Results illustrate how the checker works.</p>
+          </div>
+          <div class="homecollection-fields">
+              <div class="form-field">
+                <label for="homecollection-coverage-city">City</label>
+                <select class="form-control" id="homecollection-coverage-city" required>
+                  <option value="">Choose a city</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="homecollection-coverage-pin">PIN Code</label>
+                <input class="form-control" id="homecollection-coverage-pin" type="text" inputmode="numeric" dir="ltr" maxlength="6" placeholder="600001" required>
+              </div>
+          </div>
+          <button class="btn btn-primary btn-lg" type="submit" disabled>Check Availability <span class="icon icon--arrow" aria-hidden="true"></span></button>
+          <p class="homecollection-coverage-result" data-homecollection-coverage-result role="status">Select a city and enter a six-digit PIN code.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="homecollection-help" aria-labelledby="homecollection-help-title">
+      <div class="container homecollection-help-layout">
+        <div class="homecollection-help-copy">
+          <div class="homecollection-heading">
+            <p class="eyebrow">COMMON QUESTIONS</p>
+            <h2 id="homecollection-help-title">Helpful Answers Before Your Collection.</h2>
+            <p class="homecollection-description">Find guidance on planning your visit, preparing for a test, and getting your report.</p>
+          </div>
+          <div class="homecollection-support">
+            <span class="homecollection-icon" aria-hidden="true">&#xf590;</span>
+            <div><h3>Patient Support</h3><a href="contact.html">Contact Our Team <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+          </div>
+        </div>
+        <div class="homecollection-faq">
+          <details name="homecollection-faq">
+            <summary><span>How can I book home sample collection?</span></summary>
+            <p>Use <a href="#book-home-collection">Book Home Collection</a> to try a request with fictional details. For a real appointment, check with your laboratory to confirm coverage and scheduling.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>Is home sample collection available in my area?</span></summary>
+            <p>Use the <a href="#collection-coverage">demo coverage checker</a> to see how area matching works. Confirm actual coverage with your laboratory.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>Do I need to fast before a blood test?</span></summary>
+            <p>Fasting requirements depend on the test. Follow the instructions from your laboratory or clinician and ask them if anything is unclear.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>Can I select multiple tests?</span></summary>
+            <p>Choose a primary test or health package, then open Optional Additional Tests to add individual tests. Tests already included in your selection are filtered out.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>How do I prepare for my appointment?</span></summary>
+            <p>Review your confirmed appointment details and any preparation instructions from your laboratory or clinician. Keep the requested information handy and ask about anything you’re unsure of.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>Can I change my preferred appointment time?</span></summary>
+            <p>Use Previous or Edit to change your preferred slot before completing the demo. For an appointment already arranged with a lab, contact the lab directly to request a change.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>How will I receive my test report?</span></summary>
+            <p>Your laboratory can tell you how released reports are shared. Visit the <a href="report.html">Reports page</a> to try the tracker and see how a sample digital report is presented.</p>
+          </details>
+          <details name="homecollection-faq">
+            <summary><span>How can I contact patient support?</span></summary>
+            <p>Visit <a href="contact.html">Contact Us</a> for support options. Use your laboratory’s verified channel for personal information and appointment changes.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="homecollection-final" aria-labelledby="homecollection-final-title">
+      <div class="container">
+        <div class="homecollection-final-panel">
+          <div class="homecollection-final-copy">
+            <div class="homecollection-heading">
+              <p class="eyebrow">YOUR HEALTH. YOUR CONVENIENCE.</p>
+              <h2 id="homecollection-final-title">Ready to Schedule Your Home Collection?</h2>
+              <p class="homecollection-description">Explore available diagnostic tests, choose a convenient collection time, and begin your appointment request.</p>
+            </div>
+            <div class="homecollection-actions">
+              <a class="btn btn-primary btn-lg" href="#book-home-collection">Book Home Collection <span class="icon icon--arrow" aria-hidden="true"></span></a>
+              <a class="btn btn-outline btn-lg" href="contact.html">Contact Our Team</a>
+            </div>
+            <ul class="homecollection-final-highlights">
+              <li><span class="homecollection-icon" aria-hidden="true">&#xf00c;</span> Easy Appointment Requests</li>
+              <li><span class="homecollection-icon" aria-hidden="true">&#xf00c;</span> Convenient Scheduling</li>
+              <li><span class="homecollection-icon" aria-hidden="true">&#xf00c;</span> Digital Report Access</li>
+            </ul>
+          </div>
+          <img src="../assests/images/homecollection-cta.webp" width="760" height="950"
+            alt="A home-visit healthcare professional at a front door" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="stackly-footer" data-site-footer></footer>
+</body>
+</html>
